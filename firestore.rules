@@ -1,0 +1,56 @@
+rules_version = '2';
+// Quy tắc bảo mật Firestore cho Góc Tiếp Sức
+// Học sinh (không đăng nhập): xem kho, đặt mua/nhận đồ (kèm SĐT, địa chỉ), xem sổ quỹ và ví điểm.
+// Chỉ ban quản trị được đăng đồ lên kệ.
+// Ban quản trị (đăng nhập, có hồ sơ trong /admins): duyệt, giao, sửa, xóa. Trưởng ban: sửa bảng giá, quản lý thành viên.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null && request.auth.token.email != null; }
+    function em() { return request.auth.token.email.lower(); }
+    function isAdmin() { return signedIn() && exists(/databases/$(database)/documents/admins/$(em())); }
+    function isTruong() { return isAdmin() && get(/databases/$(database)/documents/admins/$(em())).data.role == "truong"; }
+
+    match /items/{id} {
+      allow read: if true;
+      allow create: if isAdmin();   // chỉ ban quản trị đăng đồ
+      allow update: if isAdmin()
+        || (resource.data.status == "san" && request.resource.data.status == "giu"
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["status"]));
+      allow delete: if isAdmin();
+    }
+    match /orders/{id} {
+      // học sinh đặt mua/nhận đồ: bắt buộc SĐT 10 số và địa chỉ
+      allow create: if request.resource.data.phone is string && request.resource.data.phone.matches('0[0-9]{9}')
+        && request.resource.data.addr is string && request.resource.data.addr.size() >= 10;
+      allow read, update, delete: if isAdmin();
+    }
+    match /msgs/{id} {
+      // tin nhắn liên hệ: ai cũng gửi được (kèm SĐT hợp lệ), chỉ ban quản trị đọc
+      allow create: if request.resource.data.phone is string && request.resource.data.phone.matches('0[0-9]{9}')
+        && request.resource.data.text is string && request.resource.data.text.size() <= 1000
+        && request.resource.data.need in ["kygui", "tang", "mua", "khac"]
+        && request.resource.data.done == false;
+      allow read, update, delete: if isAdmin();
+    }
+    match /tx/{id}  { allow read: if true; allow write: if isAdmin(); }
+    match /pts/{id} { allow read: if true; allow write: if isAdmin(); }
+    match /log/{id} { allow read, write: if isAdmin(); }
+
+    match /admins/{email} {
+      allow read: if signedIn();
+      allow write: if isTruong();
+      // Thiết lập Trưởng ban đầu tiên (chỉ khi chưa có config/owner)
+      allow create: if signedIn() && email == em() && request.resource.data.role == "truong"
+        && !exists(/databases/$(database)/documents/config/owner)
+        && getAfter(/databases/$(database)/documents/config/owner).data.email == em();
+    }
+    match /config/owner {
+      allow read: if true;
+      allow create: if signedIn() && request.resource.data.email == em();
+    }
+    match /config/{doc} {
+      allow read: if true;
+      allow write: if doc == "types" ? isTruong() : isAdmin();
+    }
+  }
+}
