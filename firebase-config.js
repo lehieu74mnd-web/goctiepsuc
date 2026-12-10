@@ -1,7 +1,7 @@
 // DÁN CẤU HÌNH FIREBASE CỦA TRƯỜNG VÀO ĐÂY
 // Lấy ở: Firebase Console → Project settings (bánh răng) → General → Your apps → Web app → SDK setup and configuration → Config
 // Khi còn để "DAN_..." như dưới, app tự chạy chế độ lưu trên máy (không dùng Firebase).
-const firebaseConfig = {
+window.FIREBASE_CONFIG = {
   apiKey: "AIzaSyAKWXn4TKnKPHhp6Ehpof5w6WTjSBzPhF4",
   authDomain: "gocti-e5354.firebaseapp.com",
   projectId: "gocti-e5354",
