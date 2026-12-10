@@ -694,7 +694,7 @@ async function seed(){
   const tx=[["GTS-011","18/11/2026","hotro"],["GTS-012","20/11/2026","tien"],["GTS-013","22/11/2026","tien"],["GTS-014","25/11/2026","diem"]].map((x,k)=>({tid:"seed"+k,ts:k,id:x[0],date:x[1],pay:x[2],price:P(x[0])}));
   const pts={};items.filter(i=>i.mode==="tang"&&i.status!=="cho").forEach(i=>{const k=i.who+"|"+i.owner;pts[k]=(pts[k]||0)+i.price/1000});
   pts["Phạm Gia Huy|11A5"]-=TY("khoac").p.C/1000;
-  const admins=[{u:"quanly",name:"Cô Nguyễn Thu Hà (GV hướng dẫn)",role:"truong",h:await H("quanly:tiepsuc2026")},{u:"khang12a3",name:"Lê Minh Khang 12A3",role:"tv",h:await H("khang12a3:khang123")}];
+  const admins=[{u:"quanly",name:"Cô Lê Thị Thu Hiếu (GV hướng dẫn)",role:"truong",h:await H("quanly:tiepsuc2026")},{u:"khang12a3",name:"Lê Minh Khang 12A3",role:"tv",h:await H("khang12a3:khang123")}];
   S={types,items,tx,orders:[{oid:"seed0",ts:1,id:"GTS-010",who:"Nguyễn An",lop:"12A5",phone:"0900000001",addr:"Số 12 đường Lê Lợi, phường Nghĩa Chánh, Quảng Ngãi",recv:"truong",pay:"tien",date:"04/12/2026"}],pts,approvals:15,n:17,admins,hero:{},msgs:[{mid:"seedm1",ts:3,date:"09/12/2026 16:20",who:"Phạm Minh Thư",lop:"11A3",phone:"0900000002",need:"tang",text:"Em có 1 bộ SGK lớp 10 và 2 áo sơ mi size S muốn tặng ạ.",done:false},{mid:"seedm2",ts:2,date:"08/12/2026 11:05",who:"Lê Quốc Bảo",lop:"12A1",phone:"0900000003",need:"kygui",text:"Em muốn ký gửi máy tính Casio fx-580VN X còn mới.",done:true,by:"khang12a3"}],log:[{lid:"seed1",ts:2,t:"04/12/2026 10:15",u:"khang12a3",a:"Duyệt GTS-009 lên kệ, loại C"},{lid:"seed0",ts:1,t:"03/12/2026 16:40",u:"quanly",a:"Cập nhật bảng giá định mức"}]};
 }
 
