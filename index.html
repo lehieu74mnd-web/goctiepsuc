@@ -8,9 +8,11 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Tiếp Sức">
+<meta name="apple-mobile-web-app-title" content="Góc Tiếp Sức">
+<meta name="application-name" content="Góc Tiếp Sức">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="icon" type="image/svg+xml" href="icons/logo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>Góc Tiếp Sức</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -57,7 +59,7 @@ a{color:var(--acc)}
 .head .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:32px;align-items:center;padding-top:20px;padding-bottom:14px}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--doan)}
 .logo i{width:52px;height:52px;border-radius:14px;background:var(--doan);display:grid;place-items:center;color:#fff}
-.logo b{display:block;font-size:26px;font-weight:700;line-height:1.05;letter-spacing:-.02em}
+.logo i.lg{background:none;box-shadow:0 4px 12px rgba(10,92,194,.25)}.logo i.lg img{width:100%;height:100%;display:block;border-radius:inherit}.logo b{display:block;font-size:26px;font-weight:700;line-height:1.05;letter-spacing:-.02em}
 .logo small{display:block;font-size:12px;color:var(--mut);font-weight:500}
 .sbox{display:flex;align-items:center;border:2px solid var(--doan);border-radius:14px;padding:4px;background:var(--card)}
 .sbox select{border:0;background:transparent;padding:0 10px;min-height:44px;font-weight:500;border-right:1px solid var(--line);border-radius:0;max-width:150px}
@@ -83,11 +85,11 @@ a{color:var(--acc)}
 .bn{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:12;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}.bn a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;padding:6px 2px;border-radius:10px;min-height:52px;justify-content:center;position:relative;color:var(--mut);text-decoration:none}.bn svg{width:22px;height:22px}.bn a.on{color:var(--doan);font-weight:700}.bn .badge{position:absolute;top:2px;right:20%}body{padding-bottom:84px}}
 </style>
 <div class="util"><div class="wrap">
-  <div class="l"><span> Đoàn trường THPT</span><span>Công trình thanh niên năm học 2026–2027</span></div>
+  <div class="l"><span>Đoàn TNCS Hồ Chí Minh · Đoàn trường THPT</span><span>Công trình thanh niên năm học 2026–2027</span></div>
   <div class="r"><a href="#cai-dat" id="cdlink" class="adm" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>Cài lên điện thoại</a><nav class="tabs" id="tabs" aria-label="Mục chính"></nav><a class="adm" href="#quan-tri" id="admbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span id="admlbl">Đăng nhập quản trị</span></a></div>
 </div></div>
 <header class="head"><div class="wrap">
-  <a class="logo" href="#kho"><i><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6a2 2 0 1 1 2 2c-1 0-2 .8-2 2M3 18l9-6 9 6Z"/></svg></i><span><b>Góc Tiếp Sức</b><small>Đồng phục · sách cũ · đổi – bán giá rẻ</small></span></a>
+  <a class="logo" href="#kho"><i class="lg"><img src="icons/logo.svg" alt="Logo Góc Tiếp Sức" width="52" height="52"></i><span><b>Góc Tiếp Sức</b><small>Đồng phục · sách cũ · đổi – bán giá rẻ</small></span></a>
   <div>
     <form class="sbox" id="hs" role="search">
       <select id="hcat" aria-label="Loại"><option value="all">Tất cả</option><option value="dongphuc">Đồng phục</option><option value="sgk">Sách giáo khoa</option><option value="khoac">Áo khoác</option><option value="dungcu">Dụng cụ</option></select>
@@ -425,7 +427,7 @@ h3.sub{font-size:17px;font-weight:600;margin:0 0 10px}
   <form class="form login" id="fsetup" hidden>
     <h2>Thiết lập lần đầu</h2>
     <p class="lead" style="margin:0">Firebase chưa có Trưởng ban. Tạo tài khoản Trưởng ban đầu tiên (thường là giáo viên hướng dẫn). Bước này chỉ làm một lần.</p>
-    <label>Họ tên<input class="in" id="s-n" required placeholder="Cô Lê Thị Thu Hiếu(GV hướng dẫn)"></label>
+    <label>Họ tên<input class="in" id="s-n" required placeholder="Cô Nguyễn Thu Hà (GV hướng dẫn)"></label>
     <label>Email<input class="in" id="s-e" type="email" autocomplete="username" required></label>
     <label>Mật khẩu (ít nhất 6 ký tự)<input class="in" id="s-p" type="password" minlength="6" autocomplete="new-password" required></label>
     <button class="btn" type="submit">Tạo Trưởng ban</button>
@@ -550,7 +552,8 @@ textarea.in{min-height:230px;resize:vertical;line-height:1.5}
 .ios .sh{background:var(--card);color:var(--ink);width:min(520px,100%);border-radius:22px 22px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px));display:grid;gap:12px}
 .ios ol{margin:0;padding-left:20px;display:grid;gap:8px}
 .ios ol.cdst{padding:0;gap:12px}
-@media(min-width:701px){.inst{grid-column:3}}
+@media(min-width:701px){.head .wrap:has(.inst:not([hidden])){grid-template-columns:auto minmax(0,1fr) auto auto}}
+@media(min-width:701px) and (max-width:980px){.head .wrap:has(.inst:not([hidden])){grid-template-columns:auto minmax(0,1fr) auto}}
 @media(max-width:700px){
   .inst{grid-row:1;grid-column:2;justify-self:end}
   html{-webkit-text-size-adjust:100%}
@@ -559,7 +562,7 @@ textarea.in{min-height:230px;resize:vertical;line-height:1.5}
   .head{position:sticky;top:0;z-index:11;padding-top:env(safe-area-inset-top,0px);box-shadow:0 2px 10px rgba(10,40,90,.08)}
   .head .wrap{grid-template-columns:minmax(0,1fr) auto!important;gap:10px 8px!important;padding-top:10px!important;padding-bottom:10px!important}
   .head .wrap>div{grid-column:1/-1}
-  .logo{gap:8px}.logo i{width:36px!important;height:36px!important;border-radius:10px}.logo i svg{width:22px;height:22px}.logo b{font-size:20px!important}.logo small{display:none!important}
+  .logo{gap:8px}.logo i{width:36px!important;height:36px!important;border-radius:10px}.logo i svg{width:22px;height:22px}.logo i.lg img{width:36px;height:36px}.logo b{font-size:20px!important}.logo small{display:none!important}
   .inst{min-height:36px;padding:6px 12px;font-size:14px}
   .sbox{border-width:1.5px;border-radius:12px;padding:3px}
   .sbox input{min-height:40px;padding:0 10px}
@@ -694,7 +697,7 @@ async function seed(){
   const tx=[["GTS-011","18/11/2026","hotro"],["GTS-012","20/11/2026","tien"],["GTS-013","22/11/2026","tien"],["GTS-014","25/11/2026","diem"]].map((x,k)=>({tid:"seed"+k,ts:k,id:x[0],date:x[1],pay:x[2],price:P(x[0])}));
   const pts={};items.filter(i=>i.mode==="tang"&&i.status!=="cho").forEach(i=>{const k=i.who+"|"+i.owner;pts[k]=(pts[k]||0)+i.price/1000});
   pts["Phạm Gia Huy|11A5"]-=TY("khoac").p.C/1000;
-  const admins=[{u:"quanly",name:"Cô Lê Thị Thu Hiếu (GV hướng dẫn)",role:"truong",h:await H("quanly:tiepsuc2026")},{u:"khang12a3",name:"Lê Minh Khang 12A3",role:"tv",h:await H("khang12a3:khang123")}];
+  const admins=[{u:"quanly",name:"Cô Nguyễn Thu Hà (GV hướng dẫn)",role:"truong",h:await H("quanly:tiepsuc2026")},{u:"khang12a3",name:"Lê Minh Khang 12A3",role:"tv",h:await H("khang12a3:khang123")}];
   S={types,items,tx,orders:[{oid:"seed0",ts:1,id:"GTS-010",who:"Nguyễn An",lop:"12A5",phone:"0900000001",addr:"Số 12 đường Lê Lợi, phường Nghĩa Chánh, Quảng Ngãi",recv:"truong",pay:"tien",date:"04/12/2026"}],pts,approvals:15,n:17,admins,hero:{},msgs:[{mid:"seedm1",ts:3,date:"09/12/2026 16:20",who:"Phạm Minh Thư",lop:"11A3",phone:"0900000002",need:"tang",text:"Em có 1 bộ SGK lớp 10 và 2 áo sơ mi size S muốn tặng ạ.",done:false},{mid:"seedm2",ts:2,date:"08/12/2026 11:05",who:"Lê Quốc Bảo",lop:"12A1",phone:"0900000003",need:"kygui",text:"Em muốn ký gửi máy tính Casio fx-580VN X còn mới.",done:true,by:"khang12a3"}],log:[{lid:"seed1",ts:2,t:"04/12/2026 10:15",u:"khang12a3",a:"Duyệt GTS-009 lên kệ, loại C"},{lid:"seed0",ts:1,t:"03/12/2026 16:40",u:"quanly",a:"Cập nhật bảng giá định mức"}]};
 }
 
@@ -926,10 +929,10 @@ let canInstall=false,cdPlat=null;
 const platNow=()=>standalone()?"done":isIOS?(iosSafari?"ios":"ios-other"):isAndroid?(inApp?"and-app":"android"):"pc";
 function stepsFor(p){
   const L=(b,t)=>'<li><div><b>'+b+'</b>'+(t?'<span>'+t+'</span>':'')+'</div></li>';
-  if(p==="done")return '<div class="okbox">App đã được cài và đang chạy toàn màn hình. Bạn mở từ biểu tượng Tiếp Sức trên màn hình chính nhé.</div>';
-  if(p==="android")return dp?'<ol class="cdst">'+L("Bấm nút Cài app bên dưới","Điện thoại hỏi xác nhận, chọn Cài đặt.")+L("Mở app từ màn hình chính","Biểu tượng Tiếp Sức xuất hiện sau vài giây.")+'</ol><button class="btn" type="button" data-inst>Cài app ngay</button>':'<ol class="cdst">'+L("Mở trang này bằng Chrome","Nếu đang ở trình duyệt khác, sao chép link rồi dán vào Chrome.")+L("Bấm menu "+ICO.dots+" ở góc trên bên phải","")+L("Chọn “Cài đặt ứng dụng” hoặc “Thêm vào màn hình chính”","Rồi bấm Cài đặt.")+L("Mở app từ màn hình chính","")+'</ol>';
+  if(p==="done")return '<div class="okbox">App đã được cài và đang chạy toàn màn hình. Bạn mở từ biểu tượng Góc Tiếp Sức trên màn hình chính nhé.</div>';
+  if(p==="android")return dp?'<ol class="cdst">'+L("Bấm nút Cài app bên dưới","Điện thoại hỏi xác nhận, chọn Cài đặt.")+L("Mở app từ màn hình chính","Biểu tượng Góc Tiếp Sức xuất hiện sau vài giây.")+'</ol><button class="btn" type="button" data-inst>Cài app ngay</button>':'<ol class="cdst">'+L("Mở trang này bằng Chrome","Nếu đang ở trình duyệt khác, sao chép link rồi dán vào Chrome.")+L("Bấm menu "+ICO.dots+" ở góc trên bên phải","")+L("Chọn “Cài đặt ứng dụng” hoặc “Thêm vào màn hình chính”","Rồi bấm Cài đặt.")+L("Mở app từ màn hình chính","")+'</ol>';
   if(p==="and-app")return '<ol class="cdst">'+L("Bạn đang mở trong Zalo/Facebook","Trình duyệt bên trong các app này không cài được. Cần mở bằng Chrome.")+L("Bấm "+ICO.dots+" hoặc "+ICO.more+" ở góc trên","Chọn “Mở bằng trình duyệt” hoặc “Mở trong Chrome”.")+L("Trong Chrome, bấm Cài app","Hoặc menu "+ICO.dots+" → “Cài đặt ứng dụng”.")+'</ol><button class="btn ghost" type="button" data-copy>Sao chép link để dán vào Chrome</button>';
-  if(p==="ios")return '<ol class="cdst">'+L("Bấm nút "+ICO.share,"Ở thanh dưới cùng của Safari (iPad: góc trên bên phải).")+L("Kéo xuống, chọn "+ICO.add,"Nếu không thấy, bấm “Sửa tác vụ” để thêm vào danh sách.")+L("Bấm “Thêm” ở góc trên bên phải","")+L("Mở app từ màn hình chính","Biểu tượng Tiếp Sức nằm cùng các app khác.")+'</ol>';
+  if(p==="ios")return '<ol class="cdst">'+L("Bấm nút "+ICO.share,"Ở thanh dưới cùng của Safari (iPad: góc trên bên phải).")+L("Kéo xuống, chọn "+ICO.add,"Nếu không thấy, bấm “Sửa tác vụ” để thêm vào danh sách.")+L("Đặt tên “Góc Tiếp Sức” rồi bấm “Thêm”","Tên đã điền sẵn, chỉ cần bấm Thêm ở góc trên bên phải.")+L("Mở app từ màn hình chính","Biểu tượng Góc Tiếp Sức nằm cùng các app khác.")+'</ol>';
   if(p==="ios-other")return '<ol class="cdst">'+L("Cần mở trang này bằng Safari","Trên iPhone, Safari cài app ổn định nhất. Zalo, Facebook không cài được.")+L("Sao chép link, mở Safari, dán vào thanh địa chỉ","Hoặc bấm "+ICO.more+" → “Mở trong Safari”.")+L("Trong Safari: bấm "+ICO.share+" → "+ICO.add,"Rồi bấm “Thêm”.")+'</ol><button class="btn ghost" type="button" data-copy>Sao chép link</button>';
   return '<ol class="cdst">'+L("Quét mã QR bằng điện thoại","Dùng Camera hoặc Zalo → Quét mã QR, rồi làm theo hướng dẫn trên điện thoại.")+L("Hoặc cài trên máy tính","Chrome/Edge: bấm biểu tượng cài đặt ở cuối thanh địa chỉ, hoặc menu → “Cài đặt Góc Tiếp Sức”.")+'</ol>'+(dp?'<button class="btn" type="button" data-inst>Cài trên máy tính này</button>':'');
 }
@@ -967,7 +970,7 @@ async function doInstall(){if(!dp){location.hash="cai-dat";return}dp.prompt();le
 if("serviceWorker" in navigator&&isSecureContext){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}
 const FV="https://www.gstatic.com/firebasejs/10.12.2/";
 const loadJs=src=>new Promise((ok,no)=>{const x=document.createElement("script");x.src=src;x.onload=ok;x.onerror=no;document.head.appendChild(x)});
-async function initFB(){const C=window.FIREBASE_CONFIG;if(!C||!C.apiKey||!C.projectId||/DAN_|YOUR_|\.\.\./.test(C.apiKey))return false;
+async function initFB(){let C=window.FIREBASE_CONFIG;try{if(!C&&typeof firebaseConfig!=="undefined")C=firebaseConfig}catch(e){}if(C)C={apiKey:C.apiKey,authDomain:C.authDomain,projectId:C.projectId,storageBucket:C.storageBucket,messagingSenderId:C.messagingSenderId,appId:C.appId};if(!C||!C.apiKey||!C.projectId||/DAN_|YOUR_|\.\.\./.test(C.apiKey))return false;
   try{for(const f of["firebase-app-compat.js","firebase-auth-compat.js","firebase-firestore-compat.js"])await loadJs(FV+f);firebase.initializeApp(C);FBM={db:firebase.firestore(),auth:firebase.auth(),C};return true}catch(e){console.warn("Firebase",e);return false}}
 function listen(col,fn,track){return FBM.db.collection(col).onSnapshot(q=>{if(track)Object.keys(last).forEach(p=>{if(p.startsWith(col+"/"))delete last[p]});const arr=[];q.forEach(d=>{const v=d.data();arr.push([d.id,v]);if(track&&!(col==="config"&&d.id==="owner"))last[col+"/"+d.id]=norm(v)});fn(arr);all()},e=>console.warn(col,e.code))}
 const byTs=(a,b)=>(a.ts||0)-(b.ts||0);
