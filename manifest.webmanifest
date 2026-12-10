@@ -1,6 +1,6 @@
 {
-  "name": "Góc Tiếp Sức – Đồng phục, sách cũ giá rẻ",
-  "short_name": "Tiếp Sức",
+  "name": "Góc Tiếp Sức",
+  "short_name": "Góc Tiếp Sức",
   "description": "Tiệm đồng phục, sách cũ đổi – bán giá rẻ của Đoàn trường THPT",
   "lang": "vi",
   "start_url": "./index.html#kho",
@@ -10,13 +10,37 @@
   "background_color": "#e9f2fd",
   "theme_color": "#0a5cc2",
   "icons": [
-    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
-    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ],
   "shortcuts": [
-    {"name": "Kho đồ", "url": "./index.html#kho"},
-    {"name": "Gửi đồ", "url": "./index.html#gui-do"},
-    {"name": "Bảng giá", "url": "./index.html#bang-gia"}
+    {
+      "name": "Kho đồ",
+      "url": "./index.html#kho"
+    },
+    {
+      "name": "Gửi đồ",
+      "url": "./index.html#gui-do"
+    },
+    {
+      "name": "Bảng giá",
+      "url": "./index.html#bang-gia"
+    }
   ]
 }
