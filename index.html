@@ -194,6 +194,11 @@ h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:6px}
 .wallet .in{min-height:38px;padding:6px 8px;font-size:14px}
 .wallet .btn{width:auto;min-height:38px;font-size:14px;border-radius:10px;padding:0 10px}
 .wallet p{margin:0;font-size:14px;color:var(--mut)}
+.vline{display:flex;align-items:center;gap:8px;margin:12px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;color:var(--mut)}.vline svg{color:var(--doan);flex:none}.vline b{color:var(--doan)}
+.sitef{margin-top:28px;background:#0a3f86;color:#dbe6ff}.sitef .wrap{padding-top:18px;padding-bottom:18px}.sitef p{margin:12px 0 0;font-size:12px;text-align:center;opacity:.8}
+.sitef .vs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center}.sitef .vs b{display:block;font-size:22px;color:#fff;font-variant-numeric:tabular-nums}.sitef .vs span{font-size:12px}
+@media(max-width:700px){.sitef .vs{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:14px}.sitef .vs b{font-size:19px}}
+.vchart{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;height:150px}.vchart .c{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:12px;color:var(--mut)}.vchart .c i{display:block;width:70%;max-width:38px;background:var(--doan);border-radius:6px 6px 2px 2px;min-height:3px}.vchart .c b{color:var(--ink,#0f172a);font-size:12px;font-variant-numeric:tabular-nums}.vchart .c.t i{background:#f59e0b}
 .kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;border-top:1px solid var(--line);padding-top:12px}
 .kp b{display:block;font-size:17px;color:var(--doan);white-space:nowrap}
 .kp span{font-size:12px;color:var(--mut)}
@@ -248,6 +253,7 @@ h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:6px}
         <p id="w-res">1.000đ quyên tặng = 1 điểm đổi đồ.</p>
       </div>
       <div class="kp" aria-live="polite"><div><b id="k1">0</b><span>món trao tay</span></div><div><b id="k2">0đ</b><span>tiết kiệm</span></div><div><b id="k3">0</b><span>suất 0 đồng</span></div></div>
+      <p class="vline"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span>Lượt truy cập: <b class="v-tot">0</b> · hôm nay <b class="v-day">0</b></span></p>
     </aside>
   </div>
 
@@ -517,6 +523,7 @@ h3.sub{font-size:17px;font-weight:600;margin:0 0 10px}
           <button class="btn" type="submit">Thêm thành viên</button></form>
       </div>
       <div class="lst">
+        <div class="panel"><h3 class="sub">Thống kê truy cập 7 ngày</h3><p class="note" style="margin:0 0 10px">Mỗi lần mở trang tính 1 lượt (tải lại trong cùng phiên không tính thêm). Khách = số máy khác nhau trong ngày.</p><div class="vchart" id="vchart"></div><p class="note" id="vsum" style="margin:10px 0 0"></p></div>
         <div class="panel" id="fbpanel" hidden><h3 class="sub">Cơ sở dữ liệu Firebase</h3><p class="note" id="fbinfo" style="margin:0 0 10px"></p><button class="btn ghost" id="seedfb" type="button">Nạp dữ liệu mẫu</button></div>
         <div class="panel flush"><div style="padding:16px 16px 6px"><h3 class="sub" style="margin:0">Thành viên</h3></div><div class="scroll"><table><tbody id="mtab"></tbody></table></div></div>
         <div class="panel flush"><div style="padding:16px 16px 6px"><h3 class="sub" style="margin:0">Ví điểm quyên tặng</h3></div><div class="scroll"><table><thead><tr><th>Người gửi</th><th>Lớp</th><th class="n">Điểm</th></tr></thead><tbody id="pts"></tbody></table></div></div>
@@ -526,6 +533,10 @@ h3.sub{font-size:17px;font-weight:600;margin:0 0 10px}
   </div>
 </section>
 </main>
+<footer class="sitef" aria-label="Thống kê truy cập"><div class="wrap">
+  <div class="vs"><div><b class="v-tot">0</b><span>Tổng lượt truy cập</span></div><div><b class="v-day">0</b><span>Hôm nay</span></div><div><b class="v-uday">0</b><span>Khách hôm nay</span></div><div><b class="v-wk">0</b><span>7 ngày qua</span></div></div>
+  <p>© Góc Tiếp Sức · Đoàn trường THPT<br>goctiepsuc.io.vn</p>
+</div></footer>
 
 <style>
 .post{aspect-ratio:1/1;max-width:420px;width:100%;background:#0a5cc2;color:#fff;border-radius:18px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;position:relative}
@@ -999,14 +1010,33 @@ async function checkUser(u){
   if(justIn){justIn=false;log("Đăng nhập");save();sub="viec";toast("Chào "+me.name+"!")}
   all();
 }
-(async()=>{if(await initFB()){startFB();boot();setupInstall();
+
+/* ---- Thống kê lượt truy cập ---- */
+const vkey=(o=0)=>{const d=new Date();d.setDate(d.getDate()-o);return "d-"+d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())};
+let VS={};
+function visitFlags(){let sess=false,user=false;try{sess=!sessionStorage.getItem("gts_vs");sessionStorage.setItem("gts_vs","1")}catch(e){sess=true}
+  try{user=localStorage.getItem("gts_vu")!==vkey();localStorage.setItem("gts_vu",vkey())}catch(e){}return{sess,user}}
+const nf=n=>(n||0).toLocaleString("vi-VN");
+function rStats(){const g=k=>VS[k]||{v:0,u:0},t=g("total"),d=g(vkey());let wk=0,mx=1;const ds=[];
+  for(let i=6;i>=0;i--){const k=vkey(i),x=g(k);wk+=x.v||0;mx=Math.max(mx,x.v||0);ds.push([k,x])}
+  const set=(c,v)=>document.querySelectorAll("."+c).forEach(e=>e.textContent=nf(v));
+  set("v-tot",t.v);set("v-day",d.v);set("v-uday",d.u);set("v-wk",wk);
+  const ch=$("vchart");if(ch)ch.innerHTML=ds.map(([k,x],i)=>'<div class="c'+(i===6?' t':'')+'"><b>'+nf(x.v)+'</b><i style="height:'+Math.round((x.v||0)/mx*100)+'%"></i><span>'+(i===6?"Hôm nay":k.slice(8,10)+"/"+k.slice(5,7))+'</span></div>').join("");
+  const sm=$("vsum");if(sm)sm.textContent="Tổng từ khi mở trang: "+nf(t.v)+" lượt, "+nf(t.u)+" lượt khách theo ngày. Hôm nay: "+nf(d.v)+" lượt, "+nf(d.u)+" khách."}
+function statsLocal(){const f=visitFlags();try{VS=JSON.parse(localStorage.getItem("gts_stats")||"{}")}catch(e){VS={}}
+  if(f.sess){for(const k of["total",vkey()]){const x=VS[k]||{v:0,u:0};x.v++;if(f.user)x.u++;VS[k]=x}try{localStorage.setItem("gts_stats",JSON.stringify(VS))}catch(e){}}rStats()}
+function statsFB(){const db=FBM.db,f=visitFlags();
+  if(f.sess){const inc=firebase.firestore.FieldValue.increment,dt={v:inc(1),u:inc(f.user?1:0)},b=db.batch();
+    b.set(db.doc("stats/total"),dt,{merge:true});b.set(db.doc("stats/"+vkey()),dt,{merge:true});b.commit().catch(e=>console.warn("stats",e.code))}
+  db.collection("stats").where(firebase.firestore.FieldPath.documentId(),">=",vkey(6)).onSnapshot(q=>{VS={};q.forEach(d=>VS[d.id]=d.data());rStats()},e=>console.warn("stats",e.code))}
+(async()=>{if(await initFB()){startFB();statsFB();boot();setupInstall();
     $("fsetup").addEventListener("submit",async e=>{e.preventDefault();const em=$("s-e").value.trim().toLowerCase();setupBusy=true;
       try{let cred;try{cred=await FBM.auth.createUserWithEmailAndPassword(em,$("s-p").value)}catch(err){if(err.code==="auth/email-already-in-use")cred=await FBM.auth.signInWithEmailAndPassword(em,$("s-p").value);else throw err}
         const b=FBM.db.batch();b.set(FBM.db.doc("config/owner"),{email:em});b.set(FBM.db.doc("admins/"+em),{name:$("s-n").value.trim(),role:"truong"});await b.commit();
         setupBusy=false;justIn=true;await checkUser(FBM.auth.currentUser);$("fsetup").reset()}
       catch(err){setupBusy=false;console.error(err);toast("Chưa thiết lập được: "+(err.code||"lỗi"))}});
     return}
-  try{S=JSON.parse(localStorage.getItem("gts5")||"null")}catch(e){S=null}if(!S||!S.items||!S.admins){await seed();save()}S.hero=S.hero||{};S.msgs=S.msgs||[];boot();setupInstall()})();
+  try{S=JSON.parse(localStorage.getItem("gts5")||"null")}catch(e){S=null}if(!S||!S.items||!S.admins){await seed();save()}S.hero=S.hero||{};S.msgs=S.msgs||[];boot();statsLocal();setupInstall()})();
 }
 </script>
 </body>

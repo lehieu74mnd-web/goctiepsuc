@@ -10,6 +10,17 @@ service cloud.firestore {
     function isAdmin() { return signedIn() && exists(/databases/$(database)/documents/admins/$(em())); }
     function isTruong() { return isAdmin() && get(/databases/$(database)/documents/admins/$(em())).data.role == "truong"; }
 
+    match /stats/{id} {
+      // đếm lượt truy cập: ai cũng đọc; mỗi lần ghi chỉ được cộng 1 lượt (và tối đa 1 khách)
+      allow read: if true;
+      allow create: if (id == "total" || id.matches('d-[0-9]{4}-[0-9]{2}-[0-9]{2}'))
+        && request.resource.data.keys().hasOnly(["v", "u"])
+        && request.resource.data.v == 1 && request.resource.data.u in [0, 1];
+      allow update: if request.resource.data.keys().hasOnly(["v", "u"])
+        && request.resource.data.v == resource.data.v + 1
+        && (request.resource.data.u == resource.data.u || request.resource.data.u == resource.data.u + 1);
+      allow delete: if isAdmin();
+    }
     match /items/{id} {
       allow read: if true;
       allow create: if isAdmin();   // chỉ ban quản trị đăng đồ
