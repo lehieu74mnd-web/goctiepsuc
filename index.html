@@ -85,7 +85,7 @@ a{color:var(--acc)}
 .bn{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:12;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}.bn a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;padding:6px 2px;border-radius:10px;min-height:52px;justify-content:center;position:relative;color:var(--mut);text-decoration:none}.bn svg{width:22px;height:22px}.bn a.on{color:var(--doan);font-weight:700}.bn .badge{position:absolute;top:2px;right:20%}body{padding-bottom:84px}}
 </style>
 <div class="util"><div class="wrap">
-  <div class="l"><span>Đoàn TNCS Hồ Chí Minh · Đoàn trường THPT</span><span>Công trình thanh niên năm học 2026–2027</span></div>
+  <div class="l"><span>Đoàn TNCS Hồ Chí Minh · Đoàn trường THPT</span><span>Công trình thanh niên năm học 2026–2027</span><span class="vtop"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><b class="v-tot">0</b> lượt truy cập · hôm nay <b class="v-day">0</b></span></div>
   <div class="r"><a href="#cai-dat" id="cdlink" class="adm" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>Cài lên điện thoại</a><nav class="tabs" id="tabs" aria-label="Mục chính"></nav><a class="adm" href="#quan-tri" id="admbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span id="admlbl">Đăng nhập quản trị</span></a></div>
 </div></div>
 <header class="head"><div class="wrap">
@@ -101,6 +101,7 @@ a{color:var(--acc)}
   <button class="inst" id="inst" type="button" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Cài app</button>
   <a class="cta" href="#gui-do"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7Zm0 0h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7Z"/></svg></i><span><b>Gửi đồ nhận 70%</b><span>Ký gửi ngay ›</span></span></a>
 </div></header>
+<div class="vbar" aria-label="Lượt truy cập"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span><b class="v-tot">0</b> lượt truy cập · hôm nay <b class="v-day">0</b></span></div>
 <nav class="chan" aria-label="Kênh"><div class="wrap" id="chan"></div></nav>
 <nav class="bn" id="bn" aria-label="Mục chính"></nav>
 
@@ -194,6 +195,9 @@ h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:6px}
 .wallet .in{min-height:38px;padding:6px 8px;font-size:14px}
 .wallet .btn{width:auto;min-height:38px;font-size:14px;border-radius:10px;padding:0 10px}
 .wallet p{margin:0;font-size:14px;color:var(--mut)}
+.vtop{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border-radius:999px;padding:3px 10px;color:#fff}.vtop b{font-variant-numeric:tabular-nums}
+.vbar{display:none}
+@media(max-width:700px){.vbar{display:flex;align-items:center;justify-content:center;gap:6px;background:#e8f1fd;color:var(--doan);font-size:13px;padding:6px 12px;border-bottom:1px solid var(--line)}.vbar b{font-variant-numeric:tabular-nums}}
 .vline{display:flex;align-items:center;gap:8px;margin:12px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;color:var(--mut)}.vline svg{color:var(--doan);flex:none}.vline b{color:var(--doan)}
 .sitef{margin-top:28px;background:#0a3f86;color:#dbe6ff}.sitef .wrap{padding-top:18px;padding-bottom:18px}.sitef p{margin:12px 0 0;font-size:12px;text-align:center;opacity:.8}
 .sitef .vs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center}.sitef .vs b{display:block;font-size:22px;color:#fff;font-variant-numeric:tabular-nums}.sitef .vs span{font-size:12px}
