@@ -722,7 +722,6 @@ function impact(){
     if(t.pay==="tien")L.push([t.date,"Bán "+i.name+(i.mode==="kygui"?" (30% ký gửi)":" (quyên tặng)"),i.mode==="kygui"?r1k(t.price*.3):t.price,0]);
     if(t.pay==="hotro")L.push([t.date,"Suất 0 đồng: "+i.name,0,i.mode==="kygui"?r1k(t.price*.7):0]);
     if(t.pay==="diem")L.push([t.date,"Đổi điểm: "+i.name,0,0]);});
-  L.push([today(),"Giặt, khử khuẩn "+S.approvals+" món (5.000đ/món)",0,S.approvals*5000]);
   const thu=L.reduce((a,r)=>a+r[2],0),chi=L.reduce((a,r)=>a+r[3],0);
   return {sold:S.tx.length,saved,kg,hs,byCat,L,thu,chi};
 }
