@@ -198,6 +198,8 @@ h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:6px}
 .vtop{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border-radius:999px;padding:3px 10px;color:#fff}.vtop b{font-variant-numeric:tabular-nums}
 .vbar{display:none}
 @media(max-width:700px){.vbar{display:flex;align-items:center;justify-content:center;gap:6px;background:#e8f1fd;color:var(--doan);font-size:13px;padding:6px 12px;border-bottom:1px solid var(--line)}.vbar b{font-variant-numeric:tabular-nums}}
+.llk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:10px}.llk .st{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}.llk .st b{display:block;font-size:22px;font-variant-numeric:tabular-nums}.llk .st span{font-size:13px;color:var(--mut)}.llk .st.pos b{color:#15803d}.llk .st.neg b{color:#dc2626}.llk .st.main{background:#eef5ff;border-color:#bcd6fb}
+@media(max-width:700px){.llk{grid-template-columns:repeat(2,minmax(0,1fr))}.llk .st b{font-size:19px}}
 .vline{display:flex;align-items:center;gap:8px;margin:12px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;color:var(--mut)}.vline svg{color:var(--doan);flex:none}.vline b{color:var(--doan)}
 .sitef{margin-top:28px;background:#0a3f86;color:#dbe6ff}.sitef .wrap{padding-top:18px;padding-bottom:18px}.sitef p{margin:12px 0 0;font-size:12px;text-align:center;opacity:.8}
 .sitef .vs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center}.sitef .vs b{display:block;font-size:22px;color:#fff;font-variant-numeric:tabular-nums}.sitef .vs span{font-size:12px}
@@ -481,6 +483,24 @@ h3.sub{font-size:17px;font-weight:600;margin:0 0 10px}
 
     <div class="qt" id="qt-kho"><div class="panel flush scroll"><table class="kt"><thead><tr><th>Ảnh</th><th>Mã · tên</th><th>Loại</th><th class="n">Giá</th><th>Trạng thái</th><th></th></tr></thead><tbody id="ktab"></tbody></table></div></div>
 
+    <div class="qt" id="qt-ll">
+      <div class="llk" id="llk"></div>
+      <p class="note" id="llnote" style="margin:0 0 14px"></p>
+      <div class="cols">
+        <div class="panel flush"><div style="padding:16px 16px 6px"><h3 class="sub" style="margin:0">Lãi lỗ theo từng món đã trao tay</h3></div><div class="scroll"><table><thead><tr><th>Ngày</th><th>Món</th><th>Hình thức</th><th class="n">Giá bán</th><th class="n">Trả người gửi</th><th class="n">Quỹ giữ lại</th></tr></thead><tbody id="lltab"></tbody></table></div></div>
+        <div>
+          <form class="form" id="fcost"><h3 class="sub" style="margin:0">Ghi khoản chi phí hoặc thu khác</h3>
+            <p class="note" style="margin:0">Chỉ ghi khoản đã chi hoặc đã nhận thật, giữ hóa đơn, biên nhận làm minh chứng. Khoản ghi ở đây hiện trong Sổ quỹ công khai.</p>
+            <div class="two"><label>Loại<select class="in" id="ck"><option value="chi">Chi phí</option><option value="thu">Thu khác (đóng góp, tài trợ)</option></select></label><label>Ngày<input class="in" type="date" id="cd" required></label></div>
+            <label>Nội dung<input class="in" id="ct" maxlength="120" required placeholder="VD: Giặt 12 áo đồng phục, in tem giá, tên miền 1 năm"></label>
+            <label>Số tiền (đồng)<input class="in" type="number" id="ca" min="1000" step="1000" required placeholder="VD: 60000"></label>
+            <button class="btn" type="submit">Ghi vào sổ</button>
+          </form>
+          <div class="panel flush" style="margin-top:14px"><div style="padding:16px 16px 6px"><h3 class="sub" style="margin:0">Các khoản đã ghi</h3></div><div class="lst" id="costs" style="padding:0 16px 16px"></div></div>
+        </div>
+      </div>
+    </div>
+
     <div class="qt" id="qt-anh">
       <p class="lead">Ba ảnh này hiện ở đầu trang chủ. Dùng ảnh các em tự chụp, hoặc ảnh miễn phí bản quyền (Unsplash, Pexels), khổ ngang.</p>
       <div class="slots" id="slots"></div>
@@ -692,13 +712,13 @@ const newId=()=>"GTS-"+Date.now().toString(36).slice(-6).toUpperCase();
 let FBM=null,last={},adminSubs=[],justIn=false,setupBusy=false;
 const norm=o=>JSON.stringify(o,(k,v)=>v&&typeof v==="object"&&!Array.isArray(v)?Object.keys(v).sort().reduce((a,x)=>(a[x]=v[x],a),{}):v);
 function docsOf(){const m={};
-  S.items.forEach(i=>m["items/"+i.id]=i);S.orders.forEach(o=>m["orders/"+o.oid]=o);S.msgs.forEach(x=>m["msgs/"+x.mid]=x);
+  S.items.forEach(i=>m["items/"+i.id]=i);if(me)(S.costs||[]).forEach(c=>m["costs/"+c.cid]=c);S.orders.forEach(o=>m["orders/"+o.oid]=o);S.msgs.forEach(x=>m["msgs/"+x.mid]=x);
   if(me){S.tx.forEach(t=>m["tx/"+t.tid]=t);Object.entries(S.pts).forEach(([k,v])=>m["pts/"+k.replace(/\//g,"-")]={k,v});S.log.forEach(l=>m["log/"+l.lid]=l);
     if(me.role==="truong"||last["config/types"])m["config/types"]={list:S.types};m["config/meta"]={approvals:S.approvals};
     HERO.forEach(h=>{if(S.hero[h[0]])m["config/hero_"+h[0]]={img:S.hero[h[0]]}})}
   const out={};for(const p in m)out[p]=norm(m[p]);return out}
 function push(){
-  const cur=docsOf(),b=FBM.db.batch(),scope=me?["items/","orders/","msgs/","tx/","pts/","log/","config/types","config/meta","config/hero_"]:["items/","orders/"];let n=0;
+  const cur=docsOf(),b=FBM.db.batch(),scope=me?["items/","orders/","msgs/","tx/","costs/","pts/","log/","config/types","config/meta","config/hero_"]:["items/","orders/"];let n=0;
   for(const p in cur)if(last[p]!==cur[p]){b.set(FBM.db.doc(p),JSON.parse(cur[p]));last[p]=cur[p];n++}
   for(const p in last)if(!(p in cur)&&scope.some(x=>p.startsWith(x))){b.delete(FBM.db.doc(p));delete last[p];n++}
   if(n)b.commit().catch(e=>{console.error(e);toast(e.code==="permission-denied"?"Không có quyền thực hiện thao tác này":"Chưa lưu được lên Firebase, kiểm tra mạng")})}
@@ -719,12 +739,30 @@ async function seed(){
 function impact(){
   let saved=0,kg=0,hs=0;const byCat={},L=[];
   S.tx.forEach(t=>{const i=byId(t.id);if(!i)return;saved+=i.np-(t.pay==="tien"?t.price:0);kg+=TY(i.t).kg;if(t.pay==="hotro")hs++;byCat[i.cat]=(byCat[i.cat]||0)+1;
-    if(t.pay==="tien")L.push([t.date,"Bán "+i.name+(i.mode==="kygui"?" (30% ký gửi)":" (quyên tặng)"),i.mode==="kygui"?r1k(t.price*.3):t.price,0]);
+    if(t.pay==="tien")L.push([t.date,"Bán "+i.name+(i.mode==="kygui"?" (30% ký gửi)":" (quyên tặng)"),i.mode==="kygui"?t.price-r1k(t.price*.7):t.price,0]);
     if(t.pay==="hotro")L.push([t.date,"Suất 0 đồng: "+i.name,0,i.mode==="kygui"?r1k(t.price*.7):0]);
     if(t.pay==="diem")L.push([t.date,"Đổi điểm: "+i.name,0,0]);});
+  (S.costs||[]).forEach(c=>L.push([c.date,(c.kind==="thu"?"Thu khác: ":"Chi phí: ")+c.text,c.kind==="thu"?c.amt:0,c.kind==="thu"?0:c.amt]));
+  const dk=d=>{const m=String(d).split("/");return m.length===3?m[2]+m[1].padStart(2,"0")+m[0].padStart(2,"0"):""};L.sort((a,b)=>dk(a[0]).localeCompare(dk(b[0])));
   const thu=L.reduce((a,r)=>a+r[2],0),chi=L.reduce((a,r)=>a+r[3],0);
   return {sold:S.tx.length,saved,kg,hs,byCat,L,thu,chi};
 }
+/* ---- Lãi lỗ: tính từ giao dịch thật và các khoản chi/thu đã ghi ---- */
+function pnl(){
+  const rows=[];let sale=0,owner=0,fund=0;
+  S.tx.forEach(t=>{const i=byId(t.id);if(!i)return;const kg=i.mode==="kygui";
+    const sl=t.pay==="tien"?t.price:0,ow=kg&&(t.pay==="tien"||t.pay==="hotro")?r1k(t.price*.7):0,fd=(t.pay==="tien"?sl-ow:(t.pay==="hotro"?-ow:0))||0;
+    sale+=sl;owner+=ow;fund+=fd;rows.push({date:t.date,name:i.name,id:i.id,how:(kg?"Ký gửi":"Quyên tặng")+" · "+({tien:"bán",hotro:"suất 0 đồng",diem:"đổi điểm"}[t.pay]||t.pay),price:t.price,sl,ow,fd})});
+  const C=S.costs||[],chi=C.filter(c=>c.kind!=="thu").reduce((a,c)=>a+c.amt,0),thu=C.filter(c=>c.kind==="thu").reduce((a,c)=>a+c.amt,0);
+  const net=fund+thu-chi,n=rows.length;
+  return {rows,sale,owner,fund,chi,thu,net,n,per:n?net/n:0}}
+function renderLL(){if(!$("llk"))return;const P=pnl();
+  const card=(v,l,c)=>'<div class="st'+(c?" "+c:"")+'"><b>'+v+'</b><span>'+l+'</span></div>';
+  $("llk").innerHTML=card(vnd(P.sale),"Tiền bán đồ đã thu")+card(vnd(P.owner),"Trả lại người ký gửi (70%)")+card(vnd(P.fund),"Quỹ giữ lại từ "+P.n+" món",P.fund>=0?"pos":"neg")+card(vnd(P.chi),"Chi phí vận hành đã ghi",P.chi?"neg":"")+card(vnd(P.thu),"Thu khác (đóng góp, tài trợ)")+card((P.net>0?"+":"")+vnd(P.net),P.net>=0?"Lãi (quỹ dư)":"Lỗ (quỹ âm)","main "+(P.net>=0?"pos":"neg"))+card((P.per>0?"+":"")+vnd(P.per),"Bình quân mỗi món trao tay",P.per>=0?"pos":"neg")+card(vnd(impact().saved),"Gia đình tiết kiệm so với mua mới");
+  $("llnote").textContent="Cách tính: đồ ký gửi bán được thì 70% trả người gửi, 30% vào quỹ; đồ quyên tặng bán được thì 100% vào quỹ; suất 0 đồng từ đồ ký gửi thì quỹ trả người gửi 70%. Lãi lỗ = quỹ giữ lại + thu khác − chi phí đã ghi."+(P.chi?"":" Chưa có khoản chi phí nào được ghi.");
+  $("lltab").innerHTML=P.rows.length?[...P.rows].reverse().map(r=>'<tr><td>'+esc(r.date)+'</td><td><b>'+esc(r.name)+'</b><div class="meta" style="padding:0">'+esc(r.id)+'</div></td><td>'+esc(r.how)+'</td><td class="n">'+vnd(r.price)+'</td><td class="n">'+(r.ow?vnd(r.ow):"")+'</td><td class="n" style="color:'+(r.fd<0?"#dc2626":r.fd>0?"#15803d":"inherit")+'"><b>'+(r.fd>0?"+":"")+vnd(r.fd)+'</b></td></tr>').join("")+'<tr><td></td><td colspan="2"><b>Cộng '+P.n+' món</b></td><td class="n"><b>'+vnd(P.sale)+'</b></td><td class="n"><b>'+vnd(P.owner)+'</b></td><td class="n"><b>'+(P.fund>0?"+":"")+vnd(P.fund)+'</b></td></tr>':'<tr><td colspan="6" class="note">Chưa có món nào được giao.</td></tr>';
+  const C=[...(S.costs||[])].sort((a,b)=>(b.ts||0)-(a.ts||0));
+  $("costs").innerHTML=C.length?C.map(c=>'<div class="it"><div class="top2"><b>'+esc(c.text)+'</b><span class="pill'+(c.kind==="thu"?" hs":"")+'">'+(c.kind==="thu"?"+":"−")+vnd(c.amt)+'</span></div><div class="meta" style="padding:0">'+esc(c.date)+' · ghi bởi '+esc(c.by||"")+'</div><div class="acts"><button class="btn ghost sm" type="button" data-cdel="'+esc(c.cid)+'">Xóa</button></div></div>').join(""):'<p class="note" style="margin:8px 0 0">Chưa có khoản nào.</p>'}
 const BAKED={};
 const HERO=[["dongphuc","Đồng phục"],["sgk","Sách giáo khoa"],["dungcu","Dụng cụ học tập"]];
 const heroImg=k=>okImg(S.hero[k])?S.hero[k]:(BAKED[k]||"");
@@ -776,7 +814,7 @@ function renderTD(){
 
 /* admin */
 let sub="viec";
-const SUBS=[["viec","Việc cần làm"],["tn","Tin nhắn"],["dang","Đăng đồ"],["kho","Kho hàng"],["anh","Ảnh trang chủ"],["gia","Bảng giá"],["qb","Quảng bá"],["tk","Tài khoản & nhật ký"]];
+const SUBS=[["viec","Việc cần làm"],["tn","Tin nhắn"],["dang","Đăng đồ"],["kho","Kho hàng"],["ll","Lãi lỗ"],["anh","Ảnh trang chủ"],["gia","Bảng giá"],["qb","Quảng bá"],["tk","Tài khoản & nhật ký"]];
 const isT=()=>me&&me.role==="truong";
 function renderQT(){
   const pend=S.items.filter(i=>i.status==="cho"),newMsg=S.msgs.filter(m=>!m.done).length,cnt=pend.length+S.orders.length+newMsg;
@@ -790,6 +828,7 @@ function renderQT(){
   $("a-sum").textContent=S.orders.length+" đơn chờ giao · "+pend.length+" món chờ kiểm tra · "+(FBM?"Dữ liệu: Firebase":"Dữ liệu: trên máy này");
   $("subt").innerHTML=SUBS.map(s=>'<button class="tb'+(s[0]===sub?" on":"")+'" data-sub="'+s[0]+'">'+s[1]+(s[0]==="tn"&&newMsg?' <span class="badge">'+newMsg+'</span>':'')+'</button>').join("");
   SUBS.forEach(s=>$("qt-"+s[0]).classList.toggle("on",s[0]===sub));
+  renderLL();
   const NEED={kygui:"Muốn ký gửi",tang:"Muốn tặng đồ",mua:"Muốn mua, nhận đồ",khac:"Hỏi khác"};
   $("msgs").innerHTML=S.msgs.length?[...S.msgs].sort((a,b)=>(a.done-b.done)||(b.ts-a.ts)).map(m=>'<div class="it msg'+(m.done?" done":"")+'"><div class="top2"><b>'+esc(m.who)+(m.lop?' · '+esc(m.lop):'')+'</b><span class="pill'+(m.need==="tang"?" hs":"")+'">'+(NEED[m.need]||"Hỏi khác")+'</span></div><div style="font-size:15px;white-space:pre-wrap">'+esc(m.text)+'</div><div class="meta">'+esc(m.date)+' · SĐT/Zalo: <a href="tel:'+esc(m.phone)+'"><b>'+esc(m.phone)+'</b></a> · <a href="https://zalo.me/'+esc(m.phone)+'" target="_blank" rel="noopener">Mở Zalo</a>'+(m.done?' · đã liên hệ'+(m.by?' ('+esc(m.by)+')':''):'')+'</div><div class="acts"><button class="btn sm'+(m.done?" ghost":"")+'" data-mdone="'+esc(m.mid)+'">'+(m.done?"Đánh dấu chưa xử lý":"Đã liên hệ")+'</button>'+(m.need==="kygui"||m.need==="tang"?'<button class="btn ghost sm" data-mpost="'+esc(m.mid)+'">Đăng đồ của bạn này</button>':'')+'<button class="btn ghost sm" data-mdel="'+esc(m.mid)+'">Xóa</button></div></div>').join(""):'<div class="empty">Chưa có tin nhắn nào.</div>';
   $("orders").innerHTML=S.orders.length?S.orders.map((o,k)=>{const i=byId(o.id);return '<div class="it"><div class="top2"><b>'+esc(i?i.name:o.id)+'</b><span class="pill'+(o.pay==="hotro"?" hs":"")+'">'+({tien:"Tiền mặt "+vnd(i?i.price:0),diem:"Đổi "+(i?i.price/1000:0)+" điểm",hotro:"Suất 0 đồng · cần GVCN xác nhận"})[o.pay]+'</span></div><div class="meta" style="padding:0">'+esc(o.who)+' · '+esc(o.lop)+' · giữ ngày '+esc(o.date)+'</div>'+(o.phone?'<div style="font-size:14px;display:grid;gap:2px"><span>SĐT: <a href="tel:'+esc(o.phone)+'"><b>'+esc(o.phone)+'</b></a></span><span>Địa chỉ: '+esc(o.addr||"")+'</span><span class="pill" style="justify-self:start">'+(o.recv==="giao"?"Giao tận nơi":"Nhận tại phòng Đoàn")+'</span></div>':'')+'<div class="acts"><button class="btn sm" data-done="'+k+'">Đã giao</button><button class="btn ghost sm" data-cancel="'+k+'">Hủy giữ</button></div></div>'}).join(""):'<div class="empty">Không có đơn chờ.</div>';
@@ -900,6 +939,7 @@ function boot(){
   const A=$("v-quan-tri");
   A.addEventListener("click",async e=>{const t=e.target.closest("button");if(!t||!me)return;const d=t.dataset;let msg="";
     if(d.sub){sub=d.sub;renderQT();return}
+    if(d.cdel){if(t.dataset.sure){const c=(S.costs||[]).find(x=>x.cid===d.cdel);S.costs=(S.costs||[]).filter(x=>x.cid!==d.cdel);log("Xóa khoản "+(c?c.text+" "+vnd(c.amt):""));msg="Đã xóa khoản"}else{t.dataset.sure="1";t.textContent="Bấm lần nữa để xóa";return}}
     if(d.p){plat=d.p;renderQB();return}
     if(d.done!==undefined){const o=S.orders.splice(+d.done,1)[0],i=byId(o.id);i.status="ban";if(o.pay==="diem"){const k=o.who+"|"+o.lop;S.pts[k]=(S.pts[k]||0)-i.price/1000}S.tx.push({tid:rid(),ts:Date.now(),id:i.id,date:today(),pay:o.pay,price:i.price});log("Giao "+i.id+" cho "+(o.pay==="hotro"?"học sinh nhận hỗ trợ":o.who+" "+o.lop));msg="Đã giao "+i.name}
     if(d.cancel!==undefined){const o=S.orders.splice(+d.cancel,1)[0],i=byId(o.id);i.status="san";log("Hủy giữ "+i.id);msg="Đã hủy giữ, món về lại kệ"}
@@ -922,6 +962,10 @@ function boot(){
     if(x.dataset.cd){const i=byId(x.dataset.cd);i.cond=x.value;i.price=priceOf(i.t,i.cond);log("Đổi "+i.id+" sang loại "+i.cond);save();all();toast("Đã cập nhật loại và giá")}
     if(x.dataset.ph&&x.files[0]){const i=byId(x.dataset.ph);try{i.img=await shrink(x.files[0])}catch(err){toast("Không đọc được ảnh này");return}if(!save()){i.img="";save();toast("Bộ nhớ trình duyệt đã đầy, chưa lưu được ảnh");return}log("Thêm ảnh cho "+i.id);save();all();toast("Đã gắn ảnh cho "+i.name)}});
   ["topic","pitem","pdate"].forEach(id=>$(id).addEventListener("input",renderQB));
+  $("fcost").addEventListener("submit",e=>{e.preventDefault();const a=Math.round(+$("ca").value),tx=$("ct").value.trim(),dv=$("cd").value;if(!(a>0)||!tx||!dv){toast("Điền đủ nội dung, số tiền, ngày");return}
+    const [y,mo,da]=dv.split("-");S.costs=S.costs||[];S.costs.push({cid:"C-"+rid(),ts:Date.now(),date:da+"/"+mo+"/"+y,text:tx,amt:a,kind:$("ck").value==="thu"?"thu":"chi",by:me?me.name.split(" (")[0]:""});
+    log(($("ck").value==="thu"?"Ghi thu khác: ":"Ghi chi phí: ")+tx+" "+vnd(a));save();$("fcost").reset();$("cd").value=new Date().toISOString().slice(0,10);all();toast("Đã ghi vào sổ quỹ")});
+  $("cd").value=new Date().toISOString().slice(0,10);
   $("fpw").addEventListener("submit",async e=>{e.preventDefault();
     if(FBM){try{const u=FBM.auth.currentUser;await u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email,$("pw0").value));await u.updatePassword($("pw1").value);log("Đổi mật khẩu");save();$("fpw").reset();toast("Đã đổi mật khẩu")}catch(err){toast("Mật khẩu hiện tại chưa đúng")}return}if(me.h!==await H(me.u+":"+$("pw0").value)){toast("Mật khẩu hiện tại chưa đúng");return}me.h=await H(me.u+":"+$("pw1").value);log("Đổi mật khẩu");save();$("fpw").reset();toast("Đã đổi mật khẩu")});
   $("fadd").addEventListener("submit",async e=>{e.preventDefault();if(!isT())return;
@@ -989,12 +1033,13 @@ async function initFB(){let C=window.FIREBASE_CONFIG;try{if(!C&&typeof firebaseC
 function listen(col,fn,track){return FBM.db.collection(col).onSnapshot(q=>{if(track)Object.keys(last).forEach(p=>{if(p.startsWith(col+"/"))delete last[p]});const arr=[];q.forEach(d=>{const v=d.data();arr.push([d.id,v]);if(track&&!(col==="config"&&d.id==="owner"))last[col+"/"+d.id]=norm(v)});fn(arr);all()},e=>console.warn(col,e.code))}
 const byTs=(a,b)=>(a.ts||0)-(b.ts||0);
 function startFB(){
-  S={types:JSON.parse(JSON.stringify(DEF)),items:[],tx:[],orders:[],msgs:[],pts:{},approvals:0,admins:[],hero:{},log:[],ownerSet:true};
+  S={types:JSON.parse(JSON.stringify(DEF)),items:[],tx:[],costs:[],orders:[],msgs:[],pts:{},approvals:0,admins:[],hero:{},log:[],ownerSet:true};
   $("l-u-t").textContent="Email";$("l-u").type="email";$("nu-t").textContent="Email thành viên";$("nu").removeAttribute("pattern");$("nu").type="email";
   $("l-hint").textContent="Đăng nhập bằng email ban quản trị đã được Trưởng ban cấp quyền.";
   document.querySelectorAll(".note.demo").forEach(x=>x.textContent="Dữ liệu lưu trên Firebase, dùng chung cho mọi máy.");
   listen("items",a=>{S.items=a.map(x=>x[1]).sort(byTs)},true);
   listen("tx",a=>{S.tx=a.map(x=>x[1]).sort(byTs)},true);
+  listen("costs",a=>{S.costs=a.map(x=>x[1]).sort(byTs)},true);
   listen("pts",a=>{S.pts={};a.forEach(([id,v])=>S.pts[v.k||id]=v.v)},true);
   listen("config",a=>{const m=Object.fromEntries(a);S.types=m.types&&m.types.list&&m.types.list.length?m.types.list:JSON.parse(JSON.stringify(DEF));S.approvals=m.meta?m.meta.approvals||0:0;S.hero={};HERO.forEach(h=>{const d=m["hero_"+h[0]];if(d&&d.img)S.hero[h[0]]=d.img});S.ownerSet=!!m.owner;$("g-type").innerHTML=$("c-type").innerHTML=S.types.map(t=>'<option value="'+t.k+'">'+esc(t.name)+'</option>').join("")},true);
   FBM.auth.onAuthStateChanged(checkUser);
@@ -1039,7 +1084,7 @@ function statsFB(){const db=FBM.db,f=visitFlags();
         setupBusy=false;justIn=true;await checkUser(FBM.auth.currentUser);$("fsetup").reset()}
       catch(err){setupBusy=false;console.error(err);toast("Chưa thiết lập được: "+(err.code||"lỗi"))}});
     return}
-  try{S=JSON.parse(localStorage.getItem("gts5")||"null")}catch(e){S=null}if(!S||!S.items||!S.admins){await seed();save()}S.hero=S.hero||{};S.msgs=S.msgs||[];boot();statsLocal();setupInstall()})();
+  try{S=JSON.parse(localStorage.getItem("gts5")||"null")}catch(e){S=null}if(!S||!S.items||!S.admins){await seed();save()}S.hero=S.hero||{};S.msgs=S.msgs||[];S.costs=S.costs||[];boot();statsLocal();setupInstall()})();
 }
 </script>
 </body>

@@ -44,6 +44,7 @@ service cloud.firestore {
       allow read, update, delete: if isAdmin();
     }
     match /tx/{id}  { allow read: if true; allow write: if isAdmin(); }
+    match /costs/{id} { allow read: if true; allow write: if isAdmin(); }  // chi phí, thu khác: công khai trong sổ quỹ
     match /pts/{id} { allow read: if true; allow write: if isAdmin(); }
     match /log/{id} { allow read, write: if isAdmin(); }
 
