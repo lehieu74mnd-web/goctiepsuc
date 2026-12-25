@@ -13,7 +13,7 @@ service cloud.firestore {
     match /stats/{id} {
       // đếm lượt truy cập: ai cũng đọc; mỗi lần ghi chỉ được cộng 1 lượt (và tối đa 1 khách)
       allow read: if true;
-      allow create: if (id == "total" || id.matches('d-[0-9]{4}-[0-9]{2}-[0-9]{2}'))
+      allow create: if (id == "total" || id.matches('d-[0-9]{4}-[0-9]{2}-[0-9]{2}') || id.matches('s-[a-z]{2,10}'))
         && request.resource.data.keys().hasOnly(["v", "u"])
         && request.resource.data.v == 1 && request.resource.data.u in [0, 1];
       allow update: if request.resource.data.keys().hasOnly(["v", "u"])
@@ -45,7 +45,19 @@ service cloud.firestore {
     }
     match /tx/{id}  { allow read: if true; allow write: if isAdmin(); }
     match /costs/{id} { allow read: if true; allow write: if isAdmin(); }  // chi phí, thu khác: công khai trong sổ quỹ
-    match /pts/{id} { allow read: if true; allow write: if isAdmin(); }
+    // ví điểm: mỗi bạn chỉ đọc được đúng ô của mình (biết họ tên + lớp); chỉ ban quản trị xem cả danh sách
+    match /pts/{id} { allow get: if true; allow list, write: if isAdmin(); }
+    // họ tên, SĐT người gửi đồ: chỉ ban quản trị
+    match /owners/{id} { allow read, write: if isAdmin(); }
+    // đánh giá mức hài lòng: ẩn danh, ai cũng gửi được, chỉ ban quản trị xóa
+    match /fb/{id} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(["fid", "ts", "date", "r", "role", "text"])
+        && request.resource.data.r is int && request.resource.data.r >= 1 && request.resource.data.r <= 5
+        && request.resource.data.role in ["nhan", "gui", "khac"]
+        && request.resource.data.text is string && request.resource.data.text.size() <= 300;
+      allow delete: if isAdmin();
+    }
     match /log/{id} { allow read, write: if isAdmin(); }
 
     match /admins/{email} {
