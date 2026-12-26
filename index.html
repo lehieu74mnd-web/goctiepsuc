@@ -82,11 +82,11 @@ a{color:var(--acc)}
 .bn{display:none}
 @media(max-width:980px){.head .wrap{grid-template-columns:auto minmax(0,1fr)}.cta{display:none}}
 @media(max-width:700px){.util .l{display:none}.tabs{display:none}.head .wrap{grid-template-columns:1fr;gap:12px}.logo i{width:42px;height:42px}.logo b{font-size:22px}.sbox select{display:none}.sbox button{padding:0 18px}.hot{display:none}.chan a{flex-direction:column;gap:4px;font-size:12px;padding:6px 4px;min-width:72px;font-weight:600}
-.bn{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:12;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}.bn a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;padding:6px 2px;border-radius:10px;min-height:52px;justify-content:center;position:relative;color:var(--mut);text-decoration:none}.bn svg{width:22px;height:22px}.bn a.on{color:var(--doan);font-weight:700}.bn .badge{position:absolute;top:2px;right:20%}body{padding-bottom:84px}}
+.bn{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:12;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}.bn a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;padding:6px 1px;white-space:nowrap;border-radius:10px;min-height:52px;justify-content:center;position:relative;color:var(--mut);text-decoration:none}.bn svg{width:22px;height:22px}.bn a.on{color:var(--doan);font-weight:700}.bn .badge{position:absolute;top:2px;right:20%}body{padding-bottom:84px}}
 </style>
 <div class="util"><div class="wrap">
   <div class="l"><span></span><span class="vtop"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><b class="v-tot">0</b> lượt truy cập · hôm nay <b class="v-day">0</b></span></div>
-  <div class="r"><a href="#cai-dat" id="cdlink" class="adm" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>Cài lên điện thoại</a><nav class="tabs" id="tabs" aria-label="Mục chính"></nav><a class="adm" href="#tai-khoan" id="sellbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span id="selllbl">Bán đồ</span></a><a class="adm" href="#quan-tri" id="admbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span id="admlbl">Đăng nhập quản trị</span></a></div>
+  <div class="r"><a href="#cai-dat" id="cdlink" class="adm" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>Cài lên điện thoại</a><nav class="tabs" id="tabs" aria-label="Mục chính"></nav><a class="adm" href="#tai-khoan" id="sellbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span id="selllbl">Đăng bán</span></a><a class="adm" href="#quan-tri" id="admbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span id="admlbl">Đăng nhập quản trị</span></a></div>
 </div></div>
 <header class="head"><div class="wrap">
   <a class="logo" href="#kho"><i class="lg"><img src="icons/logo.svg" alt="Logo Góc Tiếp Sức" width="52" height="52"></i><span><b>Góc Tiếp Sức</b><small>Đồng phục · sách cũ · đổi – bán giá rẻ</small></span></a>
@@ -99,7 +99,7 @@ a{color:var(--acc)}
     <div class="hot" id="hot"><a class="r" data-hot="">Giá từ 5.000đ</a><a class="r" data-hot="SGK">Bộ SGK lớp 10</a><a data-hot="Áo sơ mi">Áo sơ mi</a><a data-hot="Áo dài">Áo dài trắng</a><a data-hot="Casio">Máy tính Casio</a><a data-hot="Áo khoác">Áo khoác đồng phục</a></div>
   </div>
   <button class="inst" id="inst" type="button" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Cài app</button>
-  <a class="cta" href="#gui-do"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7Zm0 0h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7Z"/></svg></i><span><b>Gửi đồ nhận 70%</b><span>Ký gửi ngay ›</span></span></a>
+  <a class="cta" href="#tai-khoan"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7Zm0 0h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7Z"/></svg></i><span><b>Đăng bán, nhận 70%</b><span>Tự tạo tài khoản ›</span></span></a>
 </div></header>
 <div class="vbar" aria-label="Lượt truy cập"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span><b class="v-tot">0</b> lượt truy cập · hôm nay <b class="v-day">0</b></span></div>
 <nav class="chan" aria-label="Kênh"><div class="wrap" id="chan"></div></nav>
@@ -248,12 +248,12 @@ h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:6px}
         <div class="box2 deal"><h3>Giá sốc từ 5.000đ <em>Rẻ nhất</em></h3><div class="dl" id="deals"></div></div>
       </div>
       <div class="tiles" id="tiles"></div>
-      <div class="box2 how"><h3>Mua, gửi đồ thế nào? <em>Không cần tài khoản</em></h3>
-        <ol class="how3"><li><b>1</b><span>Tìm món bên dưới, bấm <strong>Giữ đồ</strong>, để lại số điện thoại và nơi nhận.</span></li><li><b>2</b><span>Ban quản trị gọi lại, hẹn nhận tại phòng Đoàn. Trả tiền khi nhận, đổi điểm hoặc nhận suất 0 đồng.</span></li><li><b>3</b><span>Muốn ký gửi hoặc tặng đồ: xem <a href="#gui-do">Gửi đồ</a> hoặc bấm nút <strong>Nhắn tin</strong>.</span></li></ol></div>
+      <div class="box2 how"><h3>Mua, bán đồ thế nào? <em>Mua không cần tài khoản</em></h3>
+        <ol class="how3"><li><b>1</b><span>Tìm món bên dưới, bấm <strong>Giữ đồ</strong>, để lại số điện thoại và nơi nhận.</span></li><li><b>2</b><span>Ban quản trị gọi lại, hẹn nhận tại phòng Đoàn. Trả tiền khi nhận, đổi điểm hoặc nhận suất 0 đồng.</span></li><li><b>3</b><span>Muốn bán hoặc tặng đồ: <a href="#tai-khoan"><strong>tự tạo tài khoản</strong></a>, đăng món kèm ảnh thật, ban quản trị duyệt là lên kệ. Hoặc mang đồ đến phòng Đoàn (xem <a href="#gui-do">Gửi đồ</a>).</span></li></ol></div>
     </div>
     <aside class="box2 me">
       <div class="hi"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></i><div><b id="greet">Chào bạn!</b><span>Đồ cũ còn tốt, bạn mới vui hơn</span></div></div>
-      <a class="btn" href="#gui-do">Cách gửi đồ</a>
+      <a class="btn" href="#tai-khoan">Tạo tài khoản, đăng bán</a><a class="btn ghost" href="#gui-do">Cách gửi đồ</a>
       <div class="ql">
         <a href="#bang-gia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8Z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg>Bảng giá</a>
         <a href="#gui-do" data-msg="khac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>Nhắn tin</a>
@@ -399,7 +399,7 @@ h3.sub{font-size:17px;font-weight:600;margin:0 0 10px}
     </div>
     <p class="note warn" id="sk-blk" hidden>Tài khoản đang bị tạm khóa đăng đồ. Liên hệ ban quản trị qua mục Nhắn tin.</p>
     <div class="cols">
-      <form class="form" id="fsp"><h3 class="sub" style="margin:0">Đăng món mới</h3>
+      <form class="form" id="fsp"><h3 class="sub" style="margin:0">Đăng bán món mới</h3>
         <p class="note" style="margin:0">Chụp ảnh thật, rõ món đồ. Món chỉ lên kệ sau khi ban quản trị duyệt. Khi có người mua, ban quản trị gọi bạn mang đồ đến phòng Đoàn để kiểm tra và trao.</p>
         <label>Tên món<input class="in" id="sp-name" required maxlength="80" placeholder="VD: Áo sơ mi trắng nữ size M"></label>
         <div class="row">
@@ -782,8 +782,8 @@ textarea.in{min-height:230px;resize:vertical;line-height:1.5}
 const $=id=>document.getElementById(id);
 const CATS=[["all","Tất cả"],["dongphuc","Đồng phục"],["sgk","Sách giáo khoa"],["khoac","Áo khoác"],["dungcu","Dụng cụ"]];
 const ICON={dongphuc:'<path d="M8 3 3 6l2 4 2-1v12h10V9l2 1 2-4-5-3c-1 2-2.4 3-4 3S9 5 8 3Z"/>',sgk:'<path d="M3 5c3-1 6-1 9 1v14c-3-2-6-2-9-1Z"/><path d="M21 5c-3-1-6-1-9 1v14c3-2 6-2 9-1Z"/>',onthi:'<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 8h6M9 12h6M9 16h3"/>',khoac:'<path d="M8 3 3 6l1 15h5v-9M16 3l5 3-1 15h-5v-9M8 3q4 4 8 0M12 7v14"/>',dungcu:'<rect x="6" y="2" width="12" height="20" rx="2"/><rect x="8.5" y="4.5" width="7" height="4"/><path d="M9 12h.01M12 12h.01M15 12h.01M9 15h.01M12 15h.01M15 15h.01M9 18h.01M12 18h.01M15 18h.01"/>'};
-const TI={kho:'<path d="M3 9 5 4h14l2 5M4 9v11h16V9M4 9h16M9 20v-6h6v6"/>',"bang-gia":'<path d="M3 12V4h8l10 10-8 8Z"/><circle cx="7.5" cy="8.5" r="1.5"/>',"gui-do":'<path d="M3 8l9-5 9 5v8l-9 5-9-5Z"/><path d="M12 13V8M9.5 10.5 12 8l2.5 2.5"/>',"tac-dong":'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10Z"/>',"quan-tri":'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6Z"/><path d="m9 12 2 2 4-4"/>'};
-const TABS=[["kho","Kho đồ"],["bang-gia","Bảng giá"],["gui-do","Gửi đồ"],["tac-dong","Tác động"],["quan-tri","Quản trị"]];
+const TI={kho:'<path d="M3 9 5 4h14l2 5M4 9v11h16V9M4 9h16M9 20v-6h6v6"/>',"bang-gia":'<path d="M3 12V4h8l10 10-8 8Z"/><circle cx="7.5" cy="8.5" r="1.5"/>',"gui-do":'<path d="M3 8l9-5 9 5v8l-9 5-9-5Z"/><path d="M12 13V8M9.5 10.5 12 8l2.5 2.5"/>',"tac-dong":'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10Z"/>',"tai-khoan":'<path d="M12 5v14M5 12h14"/><rect x="3" y="3" width="18" height="18" rx="4"/>',"quan-tri":'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6Z"/><path d="m9 12 2 2 4-4"/>'};
+const TABS=[["kho","Kho đồ"],["bang-gia","Bảng giá"],["tai-khoan","Đăng bán"],["gui-do","Gửi đồ"],["tac-dong","Tác động"],["quan-tri","Quản trị"]];
 const DEF=[["somi","Áo sơ mi trắng","dongphuc",.2,120000,30000,20000,10000],["quan","Quần tây / váy đồng phục","dongphuc",.35,150000,35000,25000,15000],["theduc","Áo thể dục","dongphuc",.2,90000,20000,15000,5000],["aodai","Áo dài trắng","dongphuc",.4,450000,100000,70000,40000],["khoac","Áo khoác đồng phục","khoac",.6,220000,50000,35000,20000],["sgkbo","Bộ SGK cả lớp","sgk",1.5,320000,60000,40000,25000],["sgkle","SGK lẻ (1 cuốn)","sgk",.3,25000,8000,6000,5000],["casio","Máy tính cầm tay","dungcu",.15,700000,150000,100000,70000],["dungcu","Dụng cụ khác (thước, compa, balo…)","dungcu",.2,60000,10000,7000,5000]].map(t=>({k:t[0],name:t[1],cat:t[2],kg:t[3],np:t[4],p:{A:t[5],B:t[6],C:t[7]}}));
 const COND={A:"Như mới",B:"Còn tốt",C:"Dùng được"};
 const ST={san:"Trên kệ",giu:"Đang giữ",ban:"Đã trao",cho:"Chờ kiểm tra",tuchoi:"Bị trả lại"};
@@ -986,11 +986,11 @@ function renderQB(){renderSrc();
 }
 
 /* routing */
-const VIEWS=[...TABS.map(t=>t[0]),"cai-dat","cam-ket","tai-khoan"];
+const VIEWS=[...TABS.map(t=>t[0]),"cai-dat","cam-ket"];
 function nav(){
   const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"kho";
   const mk=t=>'<a href="#'+t[0]+'" class="'+(t[0]===v?"on":"")+'">'+svg(TI[t[0]],20)+'<span>'+t[1]+'</span>'+(t[0]==="quan-tri"?'<span class="badge"></span>':"")+'</a>';
-  $("tabs").innerHTML=TABS.slice(0,4).map(mk).join("");$("bn").innerHTML=TABS.map(mk).join("");
+  $("tabs").innerHTML=TABS.filter(t=>t[0]!=="quan-tri"&&t[0]!=="tai-khoan").map(mk).join("");$("bn").innerHTML=TABS.map(mk).join("");
   $("admbtn").classList.toggle("on",v==="quan-tri");$("sellbtn").classList.toggle("on",v==="tai-khoan");
   VIEWS.forEach(x=>$("v-"+x).classList.toggle("on",x===v));
   all();scrollTo(0,0);
@@ -1199,7 +1199,7 @@ const aerr=e=>AUTHERR[e&&e.code]||"Sai email hoặc mật khẩu";
 function renderSK(){
   if(!$("sk-auth"))return;
   const on=!!seller,pf=seller&&seller.prof;
-  $("selllbl").textContent=pf?pf.name.split(" ").pop()+" · Bán đồ":"Bán đồ";
+  $("selllbl").textContent=pf?pf.name.split(" ").pop()+" · Đăng bán":"Đăng bán";
   $("sk-auth").hidden=on||!!me;$("sk-prof").hidden=!(on&&seller.loaded&&!pf);$("sk-dash").hidden=!(on&&pf);
   if(me&&!on){$("sk-auth").hidden=false;$("sk-auth").querySelector(".lead").textContent="Bạn đang đăng nhập quản trị. Trang này dành cho học sinh, phụ huynh tạo tài khoản để tự đăng đồ; ban quản trị duyệt ở Quản trị → Việc cần làm."}
   if(!FBM){$("sk-auth").querySelector(".lead").textContent="Chức năng tài khoản cần kết nối Firebase.";return}
