@@ -86,7 +86,7 @@ a{color:var(--acc)}
 </style>
 <div class="util"><div class="wrap">
   <div class="l"><span></span><span class="vtop"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><b class="v-tot">0</b> lượt truy cập · hôm nay <b class="v-day">0</b></span></div>
-  <div class="r"><a href="#cai-dat" id="cdlink" class="adm" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>Cài lên điện thoại</a><nav class="tabs" id="tabs" aria-label="Mục chính"></nav><a class="adm" href="#quan-tri" id="admbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span id="admlbl">Đăng nhập quản trị</span></a></div>
+  <div class="r"><a href="#cai-dat" id="cdlink" class="adm" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>Cài lên điện thoại</a><nav class="tabs" id="tabs" aria-label="Mục chính"></nav><a class="adm" href="#tai-khoan" id="sellbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span id="selllbl">Bán đồ</span></a><a class="adm" href="#quan-tri" id="admbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span id="admlbl">Đăng nhập quản trị</span></a></div>
 </div></div>
 <header class="head"><div class="wrap">
   <a class="logo" href="#kho"><i class="lg"><img src="icons/logo.svg" alt="Logo Góc Tiếp Sức" width="52" height="52"></i><span><b>Góc Tiếp Sức</b><small>Đồng phục · sách cũ · đổi – bán giá rẻ</small></span></a>
@@ -323,7 +323,7 @@ tbody tr:last-child td{border-bottom:0}
 </style>
 <section class="view" id="v-gui-do">
   <h2>Muốn gửi đồ vào Góc Tiếp Sức?</h2>
-  <p class="lead">Bạn mang đồ đến, ban quản trị kiểm tra, làm sạch và đăng lên app. Bạn không cần tự đăng.</p>
+  <p class="lead">Có 2 cách: <b>mang đồ đến phòng Đoàn</b> để ban quản trị đăng giúp, hoặc <b>tạo tài khoản và tự đăng ảnh món đồ</b>; ban quản trị xem, duyệt đồ đúng và dùng được rồi mới đưa lên kệ.</p><p style="margin:-4px 0 18px"><a class="btn" href="#tai-khoan">Tạo tài khoản, tự đăng đồ</a></p>
   <div class="two">
     <div class="form">
       <ol class="gsteps">
@@ -357,17 +357,83 @@ tbody tr:last-child td{border-bottom:0}
 .hb i{display:block;height:12px;background:var(--cf);border-radius:999px;min-width:4px}
 .hb b{text-align:right;white-space:nowrap;font-weight:600}
 h3.sub{font-size:17px;font-weight:600;margin:0 0 10px}
+.ck{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:14px}.ck input{margin-top:3px}
+.note.warn{background:#fff4e5;border:1px solid #f5c26b;border-radius:10px;padding:10px 12px;color:#8a4b00}
+.pill.ok{background:#e7f6ec;color:#16723a}.pill.no{background:#fdecec;color:#b42318}
+.it .ph{width:72px;height:72px;object-fit:cover;border-radius:10px;float:left;margin:0 12px 6px 0}
 @media(max-width:760px){.cols{grid-template-columns:1fr}.st{border-left:0;border-top:1px solid var(--line)}.st:first-child{border-top:0}}
 </style>
+<section class="view" id="v-tai-khoan">
+  <div id="sk-auth">
+    <h2>Tài khoản bán đồ</h2>
+    <p class="lead">Tạo tài khoản để tự đăng đồ cần bán hoặc muốn tặng. Ban quản trị duyệt từng món: món đúng, còn dùng được mới lên kệ. Người mua không cần tài khoản.</p>
+    <div class="cols">
+      <form class="form" id="fsin"><h3 class="sub" style="margin:0">Đăng nhập</h3>
+        <label>Email<input class="in" id="si-e" type="email" autocomplete="username" required></label>
+        <label>Mật khẩu<input class="in" id="si-p" type="password" autocomplete="current-password" required></label>
+        <button class="btn" type="submit">Đăng nhập</button>
+        <button class="btn ghost sm" type="button" id="si-forgot" style="justify-self:start">Quên mật khẩu? Gửi email đặt lại</button>
+      </form>
+      <form class="form" id="fsup"><h3 class="sub" style="margin:0">Đăng ký tài khoản mới</h3>
+        <div class="row" style="grid-template-columns:2fr 1fr"><label>Họ tên<input class="in" id="su-n" required minlength="2" maxlength="60" autocomplete="name"></label><label>Lớp<input class="in" id="su-l" maxlength="10" placeholder="12A3 hoặc PH"></label></div>
+        <label>Số điện thoại (chỉ ban quản trị xem)<input class="in" id="su-ph" type="tel" inputmode="tel" required pattern="0[0-9]{9}" placeholder="0905xxxxxx"></label>
+        <label>Email<input class="in" id="su-e" type="email" autocomplete="username" required></label>
+        <label>Mật khẩu (ít nhất 6 ký tự)<input class="in" id="su-p" type="password" minlength="6" autocomplete="new-password" required></label>
+        <label class="ck"><input type="checkbox" id="su-ok" required> Tôi đã đọc <a href="#cam-ket">quy định và cam kết</a>; nếu dưới 18 tuổi, tôi đã được bố mẹ đồng ý.</label>
+        <button class="btn" type="submit">Tạo tài khoản</button>
+      </form>
+    </div>
+  </div>
+  <div id="sk-prof" hidden>
+    <h2>Hoàn tất thông tin</h2>
+    <form class="form" id="fprof" style="max-width:520px">
+      <div class="row" style="grid-template-columns:2fr 1fr"><label>Họ tên<input class="in" id="pf-n" required minlength="2" maxlength="60"></label><label>Lớp<input class="in" id="pf-l" maxlength="10"></label></div>
+      <label>Số điện thoại (chỉ ban quản trị xem)<input class="in" id="pf-ph" type="tel" required pattern="0[0-9]{9}"></label>
+      <button class="btn" type="submit">Lưu</button>
+    </form>
+  </div>
+  <div id="sk-dash" hidden>
+    <div class="ahead">
+      <div class="who"><div class="av" id="sk-av">B</div><div><b id="sk-name"></b><div class="meta" id="sk-sum"></div></div></div>
+      <button class="btn ghost" id="sk-out" type="button">Đăng xuất</button>
+    </div>
+    <p class="note warn" id="sk-blk" hidden>Tài khoản đang bị tạm khóa đăng đồ. Liên hệ ban quản trị qua mục Nhắn tin.</p>
+    <div class="cols">
+      <form class="form" id="fsp"><h3 class="sub" style="margin:0">Đăng món mới</h3>
+        <p class="note" style="margin:0">Chụp ảnh thật, rõ món đồ. Món chỉ lên kệ sau khi ban quản trị duyệt. Khi có người mua, ban quản trị gọi bạn mang đồ đến phòng Đoàn để kiểm tra và trao.</p>
+        <label>Tên món<input class="in" id="sp-name" required maxlength="80" placeholder="VD: Áo sơ mi trắng nữ size M"></label>
+        <div class="row">
+          <label>Loại món<select class="in" id="sp-type"></select></label>
+          <label>Khối<select class="in" id="sp-lop"><option>10</option><option>11</option><option>12</option><option value="all" selected>Mọi khối</option></select></label>
+          <label>Size / số cuốn<input class="in" id="sp-size" maxlength="20" placeholder="M, 38, cả bộ"></label>
+        </div>
+        <div class="row" style="grid-template-columns:1fr 1fr">
+          <label>Tình trạng (tự đánh giá)<select class="in" id="sp-cond"><option value="A">A · như mới</option><option value="B" selected>B · còn tốt</option><option value="C">C · dùng được</option></select></label>
+          <label>Ảnh thật của món<input class="in" id="sp-img" type="file" accept="image/*" required></label>
+        </div>
+        <label>Mô tả thêm (không bắt buộc)<input class="in" id="sp-note" maxlength="200" placeholder="VD: mặc 1 năm, không ố, đủ cúc"></label>
+        <div class="seg" role="radiogroup" aria-label="Hình thức">
+          <label><input type="radio" name="sp-mode" value="kygui" checked>Bán (ký gửi): nhận 70% khi bán</label>
+          <label><input type="radio" name="sp-mode" value="tang">Quyên tặng: nhận điểm đổi đồ</label>
+        </div>
+        <p class="note" id="sp-pr" style="margin:0"></p>
+        <button class="btn" type="submit" id="sp-btn">Gửi duyệt</button>
+      </form>
+      <div><h3 class="sub">Món của tôi</h3><div class="lst" id="sk-items"></div></div>
+    </div>
+  </div>
+</section>
+
 <section class="view" id="v-cam-ket">
   <h2>Cam kết trách nhiệm và quyền riêng tư</h2>
   <p class="lead">Góc Tiếp Sức là dự án khởi nghiệp tạo tác động xã hội của học sinh, vận hành trong trường dưới sự giám sát của Đoàn trường. Đây không phải hoạt động thiện nguyện đơn lẻ: phần quỹ giữ lại từ mỗi món bán được dùng để tự trang trải chi phí và duy trì suất 0 đồng lâu dài.</p>
   <div class="cols">
     <div class="panel"><h3 class="sub">Thông tin công khai</h3><ul class="rules"><li>Tên món, ảnh đồ (không có mặt người), tình trạng, giá, lớp của người gửi.</li><li>Số liệu tác động, sổ quỹ thu chi, lượt truy cập, mức hài lòng trung bình.</li></ul>
-      <h3 class="sub">Thông tin chỉ ban quản trị xem</h3><ul class="rules"><li>Họ tên, số điện thoại của người gửi đồ.</li><li>Họ tên, số điện thoại, nơi nhận của người giữ đồ; tin nhắn liên hệ.</li><li>Danh sách ví điểm quyên tặng (mỗi bạn chỉ tra được điểm của mình bằng đúng họ tên và lớp).</li><li>Tên học sinh nhận suất 0 đồng: không ghi trên app, không bao giờ công bố.</li></ul></div>
+      <h3 class="sub">Thông tin chỉ ban quản trị xem</h3><ul class="rules"><li>Họ tên, số điện thoại của người gửi đồ; họ tên, lớp, số điện thoại, email của tài khoản bán đồ.</li><li>Họ tên, số điện thoại, nơi nhận của người giữ đồ; tin nhắn liên hệ.</li><li>Danh sách ví điểm quyên tặng (mỗi bạn chỉ tra được điểm của mình bằng đúng họ tên và lớp).</li><li>Tên học sinh nhận suất 0 đồng: không ghi trên app, không bao giờ công bố.</li></ul></div>
     <div class="panel"><h3 class="sub">Cam kết của đội</h3><ul class="rules"><li>Chỉ thu thập thông tin cần để liên hệ giao nhận; dùng đúng mục đích; xóa khi không còn cần.</li><li>Khảo sát và đánh giá đều ẩn danh, không thu email, họ tên.</li><li>Giá theo bảng định mức công khai; mọi khoản thu chi ghi vào sổ quỹ, có biên nhận.</li><li>Đồ được kiểm tra trước khi đăng; từ chối đồ hỏng, mất vệ sinh.</li><li>Không đăng ảnh, tên học sinh khi chưa được đồng ý.</li></ul>
       <h3 class="sub">Nguồn tư liệu và công cụ</h3><ul class="rules"><li>Ảnh món đồ do ban quản trị tự chụp. Logo do đội thiết kế.</li><li>Có sử dụng trợ lý AI Claude (Anthropic) hỗ trợ viết mã và thiết kế; đội kiểm tra, chỉnh sửa và chịu trách nhiệm về sản phẩm.</li><li>Dữ liệu lưu trên Firebase (Google), trang chạy trên GitHub Pages.</li></ul></div>
   </div>
+  <div class="panel" style="margin-top:20px"><h3 class="sub">Quy định với tài khoản bán đồ</h3><ul class="rules"><li>Chỉ đăng đồng phục, sách, dụng cụ học tập còn dùng được, đúng với ảnh thật do mình chụp; không đăng đồ của người khác khi chưa được đồng ý.</li><li>Mỗi món phải được ban quản trị duyệt mới lên kệ; ban quản trị chấm lại loại A/B/C và giá theo bảng định mức.</li><li>Khi có người giữ đồ, ban quản trị gọi người bán mang đồ đến phòng Đoàn để kiểm tra và trao; người bán và người mua không cần gặp riêng.</li><li>Người dưới 18 tuổi cần được bố mẹ đồng ý trước khi tạo tài khoản.</li><li>Tài khoản đăng đồ sai, đồ hỏng hoặc nội dung không phù hợp có thể bị khóa.</li></ul></div>
 </section>
 <section class="view" id="v-tac-dong">
   <h2 id="td-h">Tác động</h2>
@@ -509,6 +575,8 @@ h3.sub{font-size:17px;font-weight:600;margin:0 0 10px}
     </div></div>
 
     <div class="qt" id="qt-kho"><div class="panel flush scroll"><table class="kt"><thead><tr><th>Ảnh</th><th>Mã · tên</th><th>Loại</th><th class="n">Giá</th><th class="n">Giá mới thật</th><th>Trạng thái</th><th></th></tr></thead><tbody id="ktab"></tbody></table></div></div>
+
+    <div class="qt" id="qt-nb"><p class="note" style="margin:0 0 12px">Tài khoản tự đăng ký để đăng đồ. Mỗi món vẫn phải duyệt ở Việc cần làm. Khóa tài khoản nếu đăng đồ sai, đồ không dùng được hoặc nội dung không phù hợp.</p><div class="panel flush scroll"><table><thead><tr><th>Họ tên</th><th>Lớp</th><th>SĐT</th><th>Email</th><th class="n">Chờ duyệt</th><th class="n">Trên kệ</th><th class="n">Đã trao</th><th></th></tr></thead><tbody id="nbtab"></tbody></table></div></div>
 
     <div class="qt" id="qt-ll">
       <div class="llk" id="llk"></div>
@@ -718,7 +786,7 @@ const TI={kho:'<path d="M3 9 5 4h14l2 5M4 9v11h16V9M4 9h16M9 20v-6h6v6"/>',"bang
 const TABS=[["kho","Kho đồ"],["bang-gia","Bảng giá"],["gui-do","Gửi đồ"],["tac-dong","Tác động"],["quan-tri","Quản trị"]];
 const DEF=[["somi","Áo sơ mi trắng","dongphuc",.2,120000,30000,20000,10000],["quan","Quần tây / váy đồng phục","dongphuc",.35,150000,35000,25000,15000],["theduc","Áo thể dục","dongphuc",.2,90000,20000,15000,5000],["aodai","Áo dài trắng","dongphuc",.4,450000,100000,70000,40000],["khoac","Áo khoác đồng phục","khoac",.6,220000,50000,35000,20000],["sgkbo","Bộ SGK cả lớp","sgk",1.5,320000,60000,40000,25000],["sgkle","SGK lẻ (1 cuốn)","sgk",.3,25000,8000,6000,5000],["casio","Máy tính cầm tay","dungcu",.15,700000,150000,100000,70000],["dungcu","Dụng cụ khác (thước, compa, balo…)","dungcu",.2,60000,10000,7000,5000]].map(t=>({k:t[0],name:t[1],cat:t[2],kg:t[3],np:t[4],p:{A:t[5],B:t[6],C:t[7]}}));
 const COND={A:"Như mới",B:"Còn tốt",C:"Dùng được"};
-const ST={san:"Trên kệ",giu:"Đang giữ",ban:"Đã trao",cho:"Chờ kiểm tra"};
+const ST={san:"Trên kệ",giu:"Đang giữ",ban:"Đã trao",cho:"Chờ kiểm tra",tuchoi:"Bị trả lại"};
 const ROLE={truong:"Trưởng ban",tv:"Thành viên"};
 const vnd=n=>Math.round(n).toLocaleString("vi-VN")+"đ";
 const r1k=n=>Math.round(n/1000)*1000;
@@ -738,7 +806,7 @@ const priceOf=(k,c)=>TY(k).p[c];
 const byId=id=>S.items.find(i=>i.id===id);
 const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const newId=()=>"GTS-"+Date.now().toString(36).slice(-6).toUpperCase();
-let FBM=null,last={},adminSubs=[],justIn=false,setupBusy=false;
+let FBM=null,last={},adminSubs=[],justIn=false,setupBusy=false,seller=null,supBusy=false,sellSub=null;
 const norm=o=>JSON.stringify(o,(k,v)=>v&&typeof v==="object"&&!Array.isArray(v)?Object.keys(v).sort().reduce((a,x)=>(a[x]=v[x],a),{}):v);
 const PRIV=["who","phone"];
 function docsOf(){const m={};
@@ -856,7 +924,7 @@ function renderTD(){
 
 /* admin */
 let sub="viec";
-const SUBS=[["viec","Việc cần làm"],["tn","Tin nhắn"],["dang","Đăng đồ"],["kho","Kho hàng"],["ll","Lãi lỗ"],["anh","Ảnh trang chủ"],["gia","Bảng giá"],["qb","Quảng bá"],["tk","Tài khoản & nhật ký"]];
+const SUBS=[["viec","Việc cần làm"],["tn","Tin nhắn"],["dang","Đăng đồ"],["kho","Kho hàng"],["nb","Người bán"],["ll","Lãi lỗ"],["anh","Ảnh trang chủ"],["gia","Bảng giá"],["qb","Quảng bá"],["tk","Tài khoản & nhật ký"]];
 const isT=()=>me&&me.role==="truong";
 function renderQT(){
   const pend=S.items.filter(i=>i.status==="cho"),newMsg=S.msgs.filter(m=>!m.done).length,cnt=pend.length+S.orders.length+newMsg;
@@ -871,11 +939,14 @@ function renderQT(){
   $("subt").innerHTML=SUBS.map(s=>'<button class="tb'+(s[0]===sub?" on":"")+'" data-sub="'+s[0]+'">'+s[1]+(s[0]==="tn"&&newMsg?' <span class="badge">'+newMsg+'</span>':'')+'</button>').join("");
   SUBS.forEach(s=>$("qt-"+s[0]).classList.toggle("on",s[0]===sub));
   renderLL();
+  {const U=Object.entries(S.users||{}).sort((a,b)=>(b[1].ts||0)-(a[1].ts||0)),c=(id,st)=>S.items.filter(i=>i.uid===id&&i.status===st).length;
+   $("nbtab").innerHTML=U.length?U.map(([id,u])=>'<tr><td>'+esc(u.name)+(u.blocked?' <span class="pill no">Đang khóa</span>':'')+'</td><td>'+esc(u.lop||"")+'</td><td><a href="tel:'+esc(u.phone)+'">'+esc(u.phone)+'</a></td><td>'+esc(u.email||"")+'</td><td class="n">'+c(id,"cho")+'</td><td class="n">'+(c(id,"san")+c(id,"giu"))+'</td><td class="n">'+c(id,"ban")+'</td><td><button class="btn ghost sm'+(u.blocked?"":" red")+'" data-blk="'+esc(id)+'">'+(u.blocked?"Mở khóa":"Khóa")+'</button></td></tr>').join(""):'<tr><td colspan="8" class="empty">Chưa có tài khoản người bán.</td></tr>'}
   const NEED={kygui:"Muốn ký gửi",tang:"Muốn tặng đồ",mua:"Muốn mua, nhận đồ",khac:"Hỏi khác"};
   $("msgs").innerHTML=S.msgs.length?[...S.msgs].sort((a,b)=>(a.done-b.done)||(b.ts-a.ts)).map(m=>'<div class="it msg'+(m.done?" done":"")+'"><div class="top2"><b>'+esc(m.who)+(m.lop?' · '+esc(m.lop):'')+'</b><span class="pill'+(m.need==="tang"?" hs":"")+'">'+(NEED[m.need]||"Hỏi khác")+'</span></div><div style="font-size:15px;white-space:pre-wrap">'+esc(m.text)+'</div><div class="meta">'+esc(m.date)+' · SĐT/Zalo: <a href="tel:'+esc(m.phone)+'"><b>'+esc(m.phone)+'</b></a> · <a href="https://zalo.me/'+esc(m.phone)+'" target="_blank" rel="noopener">Mở Zalo</a>'+(m.done?' · đã liên hệ'+(m.by?' ('+esc(m.by)+')':''):'')+'</div><div class="acts"><button class="btn sm'+(m.done?" ghost":"")+'" data-mdone="'+esc(m.mid)+'">'+(m.done?"Đánh dấu chưa xử lý":"Đã liên hệ")+'</button>'+(m.need==="kygui"||m.need==="tang"?'<button class="btn ghost sm" data-mpost="'+esc(m.mid)+'">Đăng đồ của bạn này</button>':'')+'<button class="btn ghost sm" data-mdel="'+esc(m.mid)+'">Xóa</button></div></div>').join(""):'<div class="empty">Chưa có tin nhắn nào.</div>';
   $("orders").innerHTML=S.orders.length?S.orders.map((o,k)=>{const i=byId(o.id);return '<div class="it"><div class="top2"><b>'+esc(i?i.name:o.id)+'</b><span class="pill'+(o.pay==="hotro"?" hs":"")+'">'+({tien:"Tiền mặt "+vnd(i?i.price:0),diem:"Đổi "+(i?i.price/1000:0)+" điểm",hotro:"Suất 0 đồng · cần GVCN xác nhận"})[o.pay]+'</span></div><div class="meta" style="padding:0">'+esc(o.who)+' · '+esc(o.lop)+' · giữ ngày '+esc(o.date)+'</div>'+(o.phone?'<div style="font-size:14px;display:grid;gap:2px"><span>SĐT: <a href="tel:'+esc(o.phone)+'"><b>'+esc(o.phone)+'</b></a></span><span>Địa chỉ: '+esc(o.addr||"")+'</span><span class="pill" style="justify-self:start">'+(o.recv==="giao"?"Giao tận nơi":"Nhận tại phòng Đoàn")+'</span></div>':'')+'<div class="acts"><button class="btn sm" data-done="'+k+'">Đã giao</button><button class="btn ghost sm" data-cancel="'+k+'">Hủy giữ</button></div></div>'}).join(""):'<div class="empty">Không có đơn chờ.</div>';
-  $("pending").innerHTML=pend.length?pend.map(i=>'<div class="it"><div class="top2"><b>'+esc(i.name)+'</b><span class="pill">'+(i.mode==="kygui"?"Ký gửi":"Quyên tặng")+'</span></div><div class="meta" style="padding:0">'+esc(i.id)+' · '+esc(i.who)+' ('+esc(i.owner)+') · tự khai loại '+i.cond+'</div><div class="acts"><select class="in" style="width:auto" data-g="'+esc(i.id)+'" aria-label="Loại sau kiểm tra">'+["A","B","C"].map(c=>'<option value="'+c+'"'+(i.cond===c?" selected":"")+'>Loại '+c+' · '+vnd(priceOf(i.t,c))+'</option>').join("")+'</select><button class="btn sm" data-ok="'+esc(i.id)+'">Duyệt lên kệ</button><button class="btn ghost sm" data-no="'+esc(i.id)+'">Trả lại</button></div></div>').join(""):'<div class="empty">Không có đồ chờ kiểm tra.</div>';
-  $("ktab").innerHTML=S.items.map(i=>'<tr><td>'+tile(i)+'</td><td class="nm"><b>'+esc(i.name)+'</b><div class="meta" style="padding:0">'+esc(i.id)+' · '+esc(i.who)+' '+esc(i.owner)+'</div></td><td><select class="in" data-cd="'+esc(i.id)+'"'+(i.status==="ban"?" disabled":"")+'>'+["A","B","C"].map(c=>'<option'+(i.cond===c?" selected":"")+'>'+c+'</option>').join("")+'</select></td><td class="n">'+vnd(i.price)+'</td><td class="n"><input class="in tin" type="number" min="0" step="1000" data-np="'+esc(i.id)+'" value="'+(i.np||0)+'" aria-label="Giá mua mới thật của '+esc(i.name)+'"></td><td>'+(i.status==="giu"||i.status==="ban"||i.status==="cho"?'<span class="pill">'+ST[i.status]+'</span>':'<span class="pill">'+ST.san+'</span>')+'</td><td><div class="acts" style="flex-wrap:nowrap"><label class="btn ghost sm filebtn">Ảnh<input type="file" accept="image/*" data-ph="'+esc(i.id)+'" aria-label="Ảnh cho '+esc(i.id)+'"></label>'+(i.status==="ban"?"":'<button class="btn ghost sm" data-del="'+esc(i.id)+'">Xóa</button>')+'</div></td></tr>').join("");
+  const UU=S.users||{},sv=i=>{const u=i.uid&&UU[i.uid];return i.uid?(u?esc(u.name)+' ('+esc(u.lop||"")+') · <a href="tel:'+esc(u.phone)+'">'+esc(u.phone)+'</a> · tài khoản'+(u.blocked?' <b style="color:#b42318">đang khóa</b>':''):'tài khoản người bán'):esc(i.who||"")+' ('+esc(i.owner||"")+')'};
+  $("pending").innerHTML=pend.length?pend.map(i=>'<div class="it">'+(okImg(i.img)?'<img class="ph" alt="" src="'+i.img+'">':'')+'<div class="top2"><b>'+esc(i.name)+'</b><span class="pill">'+(i.mode==="kygui"?"Ký gửi":"Quyên tặng")+'</span></div><div class="meta" style="padding:0">'+esc(i.id)+' · '+sv(i)+' · tự khai loại '+i.cond+' · '+esc(TY(i.t).name)+' · size '+esc(i.size||"—")+'</div>'+(i.note?'<div style="font-size:14px">'+esc(i.note)+'</div>':'')+(i.uid?'<input class="in" data-ly="'+esc(i.id)+'" maxlength="120" placeholder="Lý do nếu trả lại (người bán sẽ thấy)" style="margin-top:6px">':'')+'<div class="acts" style="clear:both"><select class="in" style="width:auto" data-g="'+esc(i.id)+'" aria-label="Loại sau kiểm tra">'+["A","B","C"].map(c=>'<option value="'+c+'"'+(i.cond===c?" selected":"")+'>Loại '+c+' · '+vnd(priceOf(i.t,c))+'</option>').join("")+'</select><button class="btn sm" data-ok="'+esc(i.id)+'">Duyệt lên kệ</button><button class="btn ghost sm" data-no="'+esc(i.id)+'">Trả lại</button></div></div>').join(""):'<div class="empty">Không có đồ chờ kiểm tra.</div>';
+  $("ktab").innerHTML=S.items.map(i=>'<tr><td>'+tile(i)+'</td><td class="nm"><b>'+esc(i.name)+'</b><div class="meta" style="padding:0">'+esc(i.id)+' · '+esc(i.who||(i.uid&&S.users&&S.users[i.uid]?S.users[i.uid].name:""))+' '+esc(i.owner||"")+'</div></td><td><select class="in" data-cd="'+esc(i.id)+'"'+(i.status==="ban"?" disabled":"")+'>'+["A","B","C"].map(c=>'<option'+(i.cond===c?" selected":"")+'>'+c+'</option>').join("")+'</select></td><td class="n">'+vnd(i.price)+'</td><td class="n"><input class="in tin" type="number" min="0" step="1000" data-np="'+esc(i.id)+'" value="'+(i.np||0)+'" aria-label="Giá mua mới thật của '+esc(i.name)+'"></td><td>'+(i.status==="giu"||i.status==="ban"||i.status==="cho"?'<span class="pill">'+ST[i.status]+'</span>':'<span class="pill">'+(ST[i.status]||ST.san)+'</span>')+'</td><td><div class="acts" style="flex-wrap:nowrap"><label class="btn ghost sm filebtn">Ảnh<input type="file" accept="image/*" data-ph="'+esc(i.id)+'" aria-label="Ảnh cho '+esc(i.id)+'"></label>'+(i.status==="ban"?"":'<button class="btn ghost sm" data-del="'+esc(i.id)+'">Xóa</button>')+'</div></td></tr>').join("");
   $("gia-lock").textContent=isT()?"":"Chỉ Trưởng ban được sửa bảng giá.";
   $("gtab").innerHTML=S.types.map(t=>'<tr data-k="'+t.cat+'"><td><span class="dot"></span>'+esc(t.name)+'</td>'+[["np",t.np],["A",t.p.A],["B",t.p.B],["C",t.p.C]].map(x=>'<td class="n"><input class="in tin" type="number" min="0" step="1000" data-tp="'+t.k+'|'+x[0]+'" value="'+x[1]+'"'+(isT()?"":" disabled")+'></td>').join("")+'</tr>').join("");
   $("gsave").disabled=!isT();
@@ -915,22 +986,22 @@ function renderQB(){renderSrc();
 }
 
 /* routing */
-const VIEWS=[...TABS.map(t=>t[0]),"cai-dat","cam-ket"];
+const VIEWS=[...TABS.map(t=>t[0]),"cai-dat","cam-ket","tai-khoan"];
 function nav(){
   const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"kho";
   const mk=t=>'<a href="#'+t[0]+'" class="'+(t[0]===v?"on":"")+'">'+svg(TI[t[0]],20)+'<span>'+t[1]+'</span>'+(t[0]==="quan-tri"?'<span class="badge"></span>':"")+'</a>';
   $("tabs").innerHTML=TABS.slice(0,4).map(mk).join("");$("bn").innerHTML=TABS.map(mk).join("");
-  $("admbtn").classList.toggle("on",v==="quan-tri");
+  $("admbtn").classList.toggle("on",v==="quan-tri");$("sellbtn").classList.toggle("on",v==="tai-khoan");
   VIEWS.forEach(x=>$("v-"+x).classList.toggle("on",x===v));
   all();scrollTo(0,0);
 }
-function all(){renderHome();renderBG();renderKho();renderTD();preview();renderQT()}
+function all(){renderHome();renderBG();renderKho();renderTD();preview();renderQT();renderSK()}
 
 function boot(){
   $("g-type").innerHTML=$("c-type").innerHTML=S.types.map(t=>'<option value="'+t.k+'">'+esc(t.name)+'</option>').join("");
   try{const u=sessionStorage.getItem("gts-me");me=S.admins.find(a=>a.u===u)||null}catch(e){}
   $("admbtn").insertAdjacentHTML("beforeend",'<span class="badge"></span>');
-  addEventListener("hashchange",nav);
+  addEventListener("hashchange",nav);bootSK();
   const CH=[["dongphuc","Đồng phục","#2f6fe0"],["sgk","Sách giáo khoa","#d97706"],["khoac","Áo khoác","#16a34a"],["dungcu","Dụng cụ","#7c3aed"]];
   $("chan").innerHTML=CH.map(c=>'<a data-hc="'+c[0]+'" style="--c:'+c[2]+'" href="#kho"><i>'+svg(ICON[c[0]],17)+'</i>'+c[1]+'</a>').join("")+'<a href="#bang-gia" style="--c:#e5262a"><i>'+svg('<path d="M3 12V4h8l10 10-8 8Z"/><circle cx="7.5" cy="8.5" r="1.5"/>',17)+'</i>Bảng giá</a><a href="#gui-do" style="--c:#0a5cc2"><i>'+svg('<path d="M3 8l9-5 9 5v8l-9 5-9-5Z"/>',17)+'</i>Ký gửi</a><a href="#tac-dong" style="--c:#0891b2"><i>'+svg('<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10Z"/>',17)+'</i>Suất 0 đồng</a>';
   const toFeed=()=>{if(location.hash!=="#kho"&&location.hash!==""){location.hash="kho"}renderKho();setTimeout(()=>$("feedh").scrollIntoView({behavior:"smooth"}),60)};
@@ -987,8 +1058,9 @@ function boot(){
     if(d.p){plat=d.p;renderQB();return}
     if(d.done!==undefined){const o=S.orders.splice(+d.done,1)[0],i=byId(o.id);i.status="ban";if(o.pay==="diem"){const k=o.who+"|"+o.lop;S.pts[k]=(S.pts[k]||0)-i.price/1000}S.tx.push({tid:rid(),ts:Date.now(),id:i.id,date:today(),pay:o.pay,price:i.price});log("Giao "+i.id+" cho "+(o.pay==="hotro"?"học sinh nhận hỗ trợ":o.who+" "+o.lop));msg="Đã giao "+i.name}
     if(d.cancel!==undefined){const o=S.orders.splice(+d.cancel,1)[0],i=byId(o.id);i.status="san";log("Hủy giữ "+i.id);msg="Đã hủy giữ, món về lại kệ"}
-    if(d.ok){const i=byId(d.ok),g=A.querySelector('[data-g="'+d.ok+'"]').value;i.cond=g;i.price=priceOf(i.t,g);i.status="san";S.approvals++;if(i.mode==="tang"){const k=i.who+"|"+i.owner;S.pts[k]=(S.pts[k]||0)+i.price/1000}log("Duyệt "+i.id+" lên kệ, loại "+g);msg="Đã đưa "+i.name+" lên kệ"}
-    if(d.no){S.items=S.items.filter(i=>i.id!==d.no);log("Trả lại "+d.no);msg="Đã trả lại món"}
+    if(d.ok){const i=byId(d.ok),g=A.querySelector('[data-g="'+d.ok+'"]').value;if(i.uid){const u=(S.users||{})[i.uid];if(u){i.who=u.name;i.phone=u.phone;i.owner=(u.lop||"").toUpperCase()}delete i.ly}i.cond=g;i.price=priceOf(i.t,g);i.status="san";S.approvals++;if(i.mode==="tang"){const k=i.who+"|"+i.owner;S.pts[k]=(S.pts[k]||0)+i.price/1000}log("Duyệt "+i.id+" lên kệ, loại "+g);msg="Đã đưa "+i.name+" lên kệ"}
+    if(d.no){const i=byId(d.no);if(i&&i.uid){const f=A.querySelector('[data-ly="'+d.no+'"]');i.status="tuchoi";i.ly=(f&&f.value.trim())||"Món chưa đạt yêu cầu";log("Trả lại "+d.no+" của tài khoản người bán");msg="Đã trả lại, người bán sẽ thấy lý do"}else{S.items=S.items.filter(i=>i.id!==d.no);log("Trả lại "+d.no);msg="Đã trả lại món"}}
+    if(d.blk){const u=(S.users||{})[d.blk];if(u){try{await FBM.db.doc("users/"+d.blk).update({blocked:!u.blocked});log((u.blocked?"Mở khóa ":"Khóa ")+"tài khoản "+u.name);toast(u.blocked?"Đã mở khóa":"Đã khóa tài khoản")}catch(err){toast("Không đổi được trạng thái tài khoản")}}return}
     if(d.del){if(t.dataset.sure){const i=byId(d.del);S.orders=S.orders.filter(o=>o.id!==d.del);S.items=S.items.filter(x=>x.id!==d.del);log("Xóa "+d.del+" ("+i.name+")");msg="Đã xóa "+d.del}else{t.dataset.sure="1";t.textContent="Bấm lần nữa";t.classList.add("red");return}}
     if(d.mdone){const m=S.msgs.find(x=>x.mid===d.mdone);m.done=!m.done;m.by=m.done?me.u:"";log((m.done?"Đã liên hệ ":"Mở lại tin nhắn của ")+m.who);msg=m.done?"Đã đánh dấu liên hệ":"Đã mở lại tin nhắn"}
     if(d.mdel){if(t.dataset.sure){const m=S.msgs.find(x=>x.mid===d.mdel);S.msgs=S.msgs.filter(x=>x.mid!==d.mdel);log("Xóa tin nhắn của "+(m?m.who:""));msg="Đã xóa tin nhắn"}else{t.dataset.sure="1";t.textContent="Bấm lần nữa";t.classList.add("red");return}}
@@ -1100,19 +1172,71 @@ function startFB(){
 }
 async function checkUser(u){
   adminSubs.forEach(f=>f());adminSubs=[];
-  if(!u){me=null;S.orders=[];S.msgs=[];S.log=[];S.admins=[];S.pts={};S.own={};S.items.forEach(i=>{delete i.who;delete i.phone});Object.keys(last).forEach(p=>{if(/^(orders|log|msgs|pts|owners)\//.test(p))delete last[p]});all();return}
-  if(setupBusy)return;
+  if(sellSub){sellSub();sellSub=null}
+  if(!u){me=null;seller=null;S.users={};S.orders=[];S.msgs=[];S.log=[];S.admins=[];S.pts={};S.own={};S.items.forEach(i=>{delete i.who;delete i.phone});Object.keys(last).forEach(p=>{if(/^(orders|log|msgs|pts|owners)\//.test(p))delete last[p]});all();return}
+  if(setupBusy||supBusy)return;
   const em=(u.email||"").toLowerCase();let d=null;try{d=await FBM.db.doc("admins/"+em).get()}catch(e){}
-  if(!d||!d.exists){me=null;toast("Tài khoản "+em+" chưa được cấp quyền quản trị");FBM.auth.signOut();return}
+  if(!d||!d.exists){me=null;seller={uid:u.uid,email:em,prof:null,loaded:false};
+    sellSub=FBM.db.doc("users/"+u.uid).onSnapshot(x=>{seller.prof=x.exists?x.data():null;seller.loaded=true;all()},e=>{seller.loaded=true;all()});
+    if(justIn||location.hash==="#quan-tri"){justIn=false;toast("Đã đăng nhập tài khoản bán đồ");location.hash="#tai-khoan"}else all();return}
+  seller=null;
   me={u:em,name:d.data().name||em,role:d.data().role||"tv"};
   adminSubs.push(listen("pts",a=>{S.pts={};a.forEach(([id,v])=>S.pts[v.k||id]=v.v)},true));
   adminSubs.push(listen("owners",a=>{S.own={};a.forEach(([id,v])=>S.own[id]=v);mergeOwn();migrateOwn()},true));
   adminSubs.push(listen("msgs",a=>{S.msgs=a.map(x=>x[1]).sort(byTs)},true));
   adminSubs.push(listen("orders",a=>{S.orders=a.map(x=>x[1]).sort(byTs)},true));
   adminSubs.push(listen("log",a=>{S.log=a.map(x=>x[1]).sort((x,y)=>(y.ts||0)-(x.ts||0)).slice(0,200)},true));
+  adminSubs.push(FBM.db.collection("users").onSnapshot(q=>{S.users={};q.forEach(x=>S.users[x.id]=x.data());all()},e=>console.warn("users",e.code)));
   adminSubs.push(listen("admins",a=>{S.admins=a.map(([id,v])=>({u:id,name:v.name,role:v.role}))},false));
   if(justIn){justIn=false;log("Đăng nhập");save();sub="viec";toast("Chào "+me.name+"!")}
   all();
+}
+
+
+/* ---- Tài khoản người bán ---- */
+const AUTHERR={"auth/email-already-in-use":"Email này đã có tài khoản, hãy đăng nhập","auth/invalid-email":"Email không hợp lệ","auth/weak-password":"Mật khẩu cần ít nhất 6 ký tự","auth/too-many-requests":"Thử sai quá nhiều lần, đợi vài phút rồi thử lại","auth/network-request-failed":"Lỗi mạng, kiểm tra kết nối"};
+const aerr=e=>AUTHERR[e&&e.code]||"Sai email hoặc mật khẩu";
+function renderSK(){
+  if(!$("sk-auth"))return;
+  const on=!!seller,pf=seller&&seller.prof;
+  $("selllbl").textContent=pf?pf.name.split(" ").pop()+" · Bán đồ":"Bán đồ";
+  $("sk-auth").hidden=on||!!me;$("sk-prof").hidden=!(on&&seller.loaded&&!pf);$("sk-dash").hidden=!(on&&pf);
+  if(me&&!on){$("sk-auth").hidden=false}
+  if(!FBM){$("sk-auth").querySelector(".lead").textContent="Chức năng tài khoản cần kết nối Firebase.";return}
+  if(!(on&&pf))return;
+  if(!$("sp-type").options.length)$("sp-type").innerHTML=S.types.map(t=>'<option value="'+t.k+'">'+esc(t.name)+'</option>').join("");
+  const mine=S.items.filter(i=>i.uid===seller.uid).sort((a,b)=>(b.ts||0)-(a.ts||0));
+  const earn=mine.filter(i=>i.status==="ban"&&i.mode==="kygui").reduce((a,i)=>{const t=S.tx.find(x=>x.id===i.id);return a+(t&&t.pay==="tien"?r1k(t.price*.7):0)},0);
+  $("sk-av").textContent=(pf.name.trim().split(" ").pop()||"B")[0].toUpperCase();$("sk-name").textContent=pf.name+(pf.lop?" · "+pf.lop:"");
+  $("sk-sum").textContent=seller.email+" · "+mine.filter(i=>i.status==="cho").length+" chờ duyệt · "+mine.filter(i=>i.status==="san"||i.status==="giu").length+" trên kệ · "+mine.filter(i=>i.status==="ban").length+" đã trao"+(earn?" · tiền bán được nhận "+vnd(earn):"");
+  $("sk-blk").hidden=!pf.blocked;$("sp-btn").disabled=!!pf.blocked;
+  const t=$("sp-type").value,c=$("sp-cond").value,kg=(document.querySelector("[name=sp-mode]:checked")||{}).value!=="tang",pr=priceOf(t,c);
+  $("sp-pr").textContent="Giá dự kiến theo bảng định mức: "+vnd(pr)+(kg?" · bạn nhận "+vnd(r1k(pr*.7))+" khi bán":" · bạn nhận "+pr/1000+" điểm")+". Ban quản trị chấm loại lại khi duyệt.";
+  const PL={cho:"",san:" ok",giu:" ok",ban:" ok",tuchoi:" no"};
+  $("sk-items").innerHTML=mine.length?mine.map(i=>'<div class="it">'+(okImg(i.img)?'<img class="ph" alt="" src="'+i.img+'">':'')+'<div class="top2"><b>'+esc(i.name)+'</b><span class="pill'+PL[i.status]+'">'+(ST[i.status]||i.status)+'</span></div><div class="meta" style="padding:0">'+esc(i.id)+' · loại '+i.cond+' · '+vnd(i.price)+' · '+(i.mode==="kygui"?"ký gửi":"quyên tặng")+'</div>'+(i.status==="tuchoi"&&i.ly?'<div style="font-size:14px;color:#b42318">Lý do: '+esc(i.ly)+'</div>':'')+(i.status==="giu"?'<div style="font-size:14px">Đã có người giữ. Ban quản trị sẽ gọi bạn mang đồ đến phòng Đoàn.</div>':'')+(["cho","tuchoi","san"].includes(i.status)?'<div class="acts" style="clear:both"><button class="btn ghost sm" data-skdel="'+esc(i.id)+'">'+(i.status==="san"?"Rút khỏi kệ":"Xóa")+'</button></div>':'<div style="clear:both"></div>')+'</div>').join(""):'<div class="empty">Bạn chưa đăng món nào.</div>';
+}
+function bootSK(){
+  if(!$("fsin"))return;
+  $("fsin").addEventListener("submit",async e=>{e.preventDefault();if(!FBM)return;try{justIn=true;await FBM.auth.signInWithEmailAndPassword($("si-e").value.trim(),$("si-p").value);$("fsin").reset()}catch(err){justIn=false;toast(aerr(err))}});
+  $("si-forgot").addEventListener("click",async()=>{const em=$("si-e").value.trim();if(!em){toast("Nhập email vào ô Email trước");$("si-e").focus();return}try{await FBM.auth.sendPasswordResetEmail(em);toast("Đã gửi email đặt lại mật khẩu tới "+em)}catch(err){toast(aerr(err))}});
+  $("fsup").addEventListener("submit",async e=>{e.preventDefault();if(!FBM)return;const ph=$("su-ph").value.trim();if(!/^0\d{9}$/.test(ph)){toast("Số điện thoại cần 10 số, bắt đầu bằng 0");return}
+    supBusy=true;try{const cr=await FBM.auth.createUserWithEmailAndPassword($("su-e").value.trim(),$("su-p").value);
+      await FBM.db.doc("users/"+cr.user.uid).set({name:$("su-n").value.trim(),lop:$("su-l").value.trim().toUpperCase(),phone:ph,email:(cr.user.email||"").toLowerCase(),ts:Date.now()});
+      supBusy=false;$("fsup").reset();justIn=false;await checkUser(cr.user);location.hash="#tai-khoan";toast("Đã tạo tài khoản. Bạn có thể đăng đồ ngay.")}
+    catch(err){supBusy=false;toast(aerr(err));if(FBM.auth.currentUser)checkUser(FBM.auth.currentUser)}});
+  $("fprof").addEventListener("submit",async e=>{e.preventDefault();const ph=$("pf-ph").value.trim();if(!/^0\d{9}$/.test(ph)){toast("Số điện thoại cần 10 số");return}
+    try{await FBM.db.doc("users/"+seller.uid).set({name:$("pf-n").value.trim(),lop:$("pf-l").value.trim().toUpperCase(),phone:ph,email:seller.email,ts:Date.now()});toast("Đã lưu")}catch(err){toast("Chưa lưu được, thử lại")}});
+  $("sk-out").addEventListener("click",()=>{FBM.auth.signOut();toast("Đã đăng xuất")});
+  ["sp-type","sp-cond"].forEach(x=>$(x).addEventListener("change",renderSK));document.querySelectorAll("[name=sp-mode]").forEach(x=>x.addEventListener("change",renderSK));
+  $("fsp").addEventListener("submit",async e=>{e.preventDefault();if(!seller||!seller.prof||seller.prof.blocked)return;const f=$("sp-img").files[0];if(!f){toast("Cần ảnh thật của món đồ");return}
+    $("sp-btn").disabled=true;let img="";try{img=await shrink(f,640)}catch(err){}if(!img){toast("Không đọc được ảnh, thử ảnh khác");$("sp-btn").disabled=false;return}
+    if(img.length>200000)try{img=await shrink(f,480)}catch(err){}
+    const t=$("sp-type").value,c=$("sp-cond").value,id=newId();
+    const it={id,img,name:$("sp-name").value.trim(),t,cat:TY(t).cat,lop:$("sp-lop").value,size:$("sp-size").value.trim()||"—",cond:c,np:TY(t).np,price:priceOf(t,c),mode:document.querySelector("[name=sp-mode]:checked").value,owner:(seller.prof.lop||"").toUpperCase(),status:"cho",ts:Date.now(),uid:seller.uid,note:$("sp-note").value.trim()};
+    try{await FBM.db.doc("items/"+id).set(it);$("fsp").reset();toast("Đã gửi duyệt · mã "+id)}catch(err){console.warn(err);toast(err.code==="permission-denied"?"Không gửi được: tài khoản bị khóa hoặc ảnh quá lớn":"Chưa gửi được, kiểm tra mạng")}
+    $("sp-btn").disabled=false;renderSK()});
+  $("sk-items").addEventListener("click",async e=>{const b=e.target.closest("[data-skdel]");if(!b)return;if(!b.dataset.sure){b.dataset.sure="1";b.textContent="Bấm lần nữa để xác nhận";b.classList.add("red");return}
+    try{await FBM.db.doc("items/"+b.dataset.skdel).delete();toast("Đã xóa món")}catch(err){toast("Không xóa được món này")}});
 }
 
 /* ---- Thống kê lượt truy cập ---- */

@@ -1,7 +1,7 @@
 rules_version = '2';
 // Quy tắc bảo mật Firestore cho Góc Tiếp Sức
 // Học sinh (không đăng nhập): xem kho, đặt mua/nhận đồ (kèm SĐT, địa chỉ), xem sổ quỹ và ví điểm.
-// Chỉ ban quản trị được đăng đồ lên kệ.
+// Chỉ ban quản trị được đăng đồ lên kệ; tài khoản người bán gửi món chờ duyệt.
 // Ban quản trị (đăng nhập, có hồ sơ trong /admins): duyệt, giao, sửa, xóa. Trưởng ban: sửa bảng giá, quản lý thành viên.
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -21,12 +21,41 @@ service cloud.firestore {
         && (request.resource.data.u == resource.data.u || request.resource.data.u == resource.data.u + 1);
       allow delete: if isAdmin();
     }
+    function isSeller() { return signedIn() && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+      && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get("blocked", false) != true; }
     match /items/{id} {
       allow read: if true;
-      allow create: if isAdmin();   // chỉ ban quản trị đăng đồ
+      // ban quản trị đăng thẳng lên kệ; tài khoản người bán chỉ gửi món "chờ kiểm tra"
+      allow create: if isAdmin() || (isSeller()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == "cho"
+        && request.resource.data.id == id
+        && request.resource.data.keys().hasOnly(["id","img","name","t","cat","lop","size","cond","np","price","mode","owner","status","ts","uid","note"])
+        && request.resource.data.mode in ["kygui", "tang"]
+        && request.resource.data.name is string && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 80
+        && request.resource.data.img is string && request.resource.data.img.size() <= 250000
+        && request.resource.data.note is string && request.resource.data.note.size() <= 200);
       allow update: if isAdmin()
         || (resource.data.status == "san" && request.resource.data.status == "giu"
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["status"]));
+      // người bán tự xóa hoặc rút món của mình khi chưa có người giữ
+      allow delete: if isAdmin() || (signedIn() && resource.data.get("uid", "") == request.auth.uid
+        && resource.data.status in ["cho", "tuchoi", "san"]);
+    }
+    // hồ sơ tài khoản người bán: chỉ chính chủ và ban quản trị đọc; ban quản trị khóa/mở khóa
+    match /users/{uid} {
+      allow read: if (signedIn() && request.auth.uid == uid) || isAdmin();
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(["name","lop","phone","email","ts"])
+        && request.resource.data.name is string && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 60
+        && request.resource.data.lop is string && request.resource.data.lop.size() <= 10
+        && request.resource.data.phone is string && request.resource.data.phone.matches('0[0-9]{9}');
+      allow update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["name","lop","phone"])
+        && request.resource.data.name is string && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 60
+        && request.resource.data.lop is string && request.resource.data.lop.size() <= 10
+        && request.resource.data.phone is string && request.resource.data.phone.matches('0[0-9]{9}');
+      allow update: if isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["blocked"]);
       allow delete: if isAdmin();
     }
     match /orders/{id} {
