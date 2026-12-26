@@ -357,7 +357,7 @@ tbody tr:last-child td{border-bottom:0}
 .hb i{display:block;height:12px;background:var(--cf);border-radius:999px;min-width:4px}
 .hb b{text-align:right;white-space:nowrap;font-weight:600}
 h3.sub{font-size:17px;font-weight:600;margin:0 0 10px}
-.ck{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:14px}.ck input{margin-top:3px}
+.form label.ck{display:flex;flex-direction:row;gap:8px;align-items:flex-start;font-weight:400;font-size:14px;line-height:1.45}.form label.ck input{width:18px;height:18px;flex:none;margin:2px 0 0}
 .note.warn{background:#fff4e5;border:1px solid #f5c26b;border-radius:10px;padding:10px 12px;color:#8a4b00}
 .pill.ok{background:#e7f6ec;color:#16723a}.pill.no{background:#fdecec;color:#b42318}
 .it .ph{width:72px;height:72px;object-fit:cover;border-radius:10px;float:left;margin:0 12px 6px 0}
@@ -379,7 +379,7 @@ h3.sub{font-size:17px;font-weight:600;margin:0 0 10px}
         <label>Số điện thoại (chỉ ban quản trị xem)<input class="in" id="su-ph" type="tel" inputmode="tel" required pattern="0[0-9]{9}" placeholder="0905xxxxxx"></label>
         <label>Email<input class="in" id="su-e" type="email" autocomplete="username" required></label>
         <label>Mật khẩu (ít nhất 6 ký tự)<input class="in" id="su-p" type="password" minlength="6" autocomplete="new-password" required></label>
-        <label class="ck"><input type="checkbox" id="su-ok" required> Tôi đã đọc <a href="#cam-ket">quy định và cam kết</a>; nếu dưới 18 tuổi, tôi đã được bố mẹ đồng ý.</label>
+        <label class="ck"><input type="checkbox" id="su-ok" required><span>Tôi đã đọc <a href="#cam-ket">quy định và cam kết</a>; nếu dưới 18 tuổi, tôi đã được bố mẹ đồng ý.</span></label>
         <button class="btn" type="submit">Tạo tài khoản</button>
       </form>
     </div>
@@ -1201,7 +1201,7 @@ function renderSK(){
   const on=!!seller,pf=seller&&seller.prof;
   $("selllbl").textContent=pf?pf.name.split(" ").pop()+" · Bán đồ":"Bán đồ";
   $("sk-auth").hidden=on||!!me;$("sk-prof").hidden=!(on&&seller.loaded&&!pf);$("sk-dash").hidden=!(on&&pf);
-  if(me&&!on){$("sk-auth").hidden=false}
+  if(me&&!on){$("sk-auth").hidden=false;$("sk-auth").querySelector(".lead").textContent="Bạn đang đăng nhập quản trị. Trang này dành cho học sinh, phụ huynh tạo tài khoản để tự đăng đồ; ban quản trị duyệt ở Quản trị → Việc cần làm."}
   if(!FBM){$("sk-auth").querySelector(".lead").textContent="Chức năng tài khoản cần kết nối Firebase.";return}
   if(!(on&&pf))return;
   if(!$("sp-type").options.length)$("sp-type").innerHTML=S.types.map(t=>'<option value="'+t.k+'">'+esc(t.name)+'</option>').join("");
