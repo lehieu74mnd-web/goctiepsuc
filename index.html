@@ -1214,7 +1214,7 @@ const XL=(()=>{
   function sheet(rows,widths,freeze,merges){let o='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>';
     if(freeze)o+='<sheetViews><sheetView workbookViewId="0"><pane ySplit="'+freeze+'" topLeftCell="A'+(freeze+1)+'" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>';
     o+='<cols>'+widths.map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join("")+'</cols><sheetData>';
-    rows.forEach((r,ri)=>{if(!r)return;o+='<row r="'+(ri+1)+'">';r.forEach((c,ci)=>{if(c===null||c===undefined||c==="")return;const ref=col(ci)+(ri+1);let v=c,s=0;if(typeof c==="object"&&!Array.isArray(c)){v=c.v;s=c.s||0;if(c.f!==undefined){o+='<c r="'+ref+'" s="'+s+'"><f>'+x(c.f)+'</f></c>';return}}
+    rows.forEach((r,ri)=>{if(!r)return;o+='<row r="'+(ri+1)+'">';r.forEach((c,ci)=>{if(c===null||c===undefined||c==="")return;const ref=col(ci)+(ri+1);let v=c,s=0;if(typeof c==="object"&&!Array.isArray(c)){v=c.v;s=c.s||0;if(c.f!==undefined){const cv=c.c;o+='<c r="'+ref+'" s="'+s+'"'+(typeof cv==="string"?' t="str"':'')+'><f>'+x(c.f)+'</f>'+(cv!==undefined&&cv!==null?'<v>'+x(cv)+'</v>':'')+'</c>';return}}
       if(typeof v==="number")o+='<c r="'+ref+'" s="'+s+'"><v>'+v+'</v></c>';else o+='<c r="'+ref+'" s="'+s+'" t="inlineStr"><is><t xml:space="preserve">'+x(v)+'</t></is></c>'});o+='</row>'});
     return o+'</sheetData>'+(merges&&merges.length?'<mergeCells count="'+merges.length+'">'+merges.map(m=>'<mergeCell ref="'+m+'"/>').join('')+'</mergeCells>':'')+'<pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>'}
   const STY='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="2"><numFmt numFmtId="164" formatCode="#,##0&quot;đ&quot;;[Red]-#,##0&quot;đ&quot;"/><numFmt numFmtId="165" formatCode="dd/mm/yyyy"/></numFmts>'
@@ -1226,49 +1226,55 @@ const XL=(()=>{
   function build(D){
     const PAY={tien:"Bán",hotro:"Suất 0 đồng",diem:"Đổi điểm"},KIND={chi:"Chi vận hành",codinh:"Chi cố định",thu:"Thu khác"};
     const n=Math.max(D.rows.length,1),L=n+1,G="'Giao dịch'!",C="'Chi phí'!",m=Math.max(D.costs.length,1),LC=m+1;
+    const r1=v=>Math.round(v/1000)*1000;
+    const RV=D.rows.map(r=>{const p=+r[5]||0,np=+r[6]||0,sold=r[4]==="tien",th=sold?p:0,ow=sold&&r[3]==="K"?r1(p*.7):0;return {p,np,th,ow,fd:th-ow,sv:Math.max(np-th,0),pay:r[4],d:r[0]}});
+    const sum=(a,k)=>a.reduce((t,o)=>t+o[k],0),TH=sum(RV,"th"),OW=sum(RV,"ow"),FD=TH-OW;
+    const cs=k=>D.costs.filter(r=>r[1]===k).reduce((t,r)=>t+(+r[3]||0),0),CVH=cs("chi"),CCD=cs("codinh"),CTK=cs("thu"),TC=CVH+CCD,NET=FD+CTK-TC;
+    const NM=RV.length,NB=RV.filter(o=>o.pay==="tien").length,N0=RV.filter(o=>o.pay==="hotro").length,ND=RV.filter(o=>o.pay==="diem").length;
+    const AVG=NB?Math.round(FD/NB):0,VPI=NM?Math.round(CVH/NM):0,PPI=NM?Math.round(NET/NM):0,BE=CCD===0?"Chưa ghi chi phí cố định":(AVG-VPI>0?Math.ceil(CCD/(AVG-VPI)):"Chưa tính được"),RATE=NM?Math.round(NB/NM*1000)/10:0,SV=sum(RV,"sv");
     /* Giao dịch */
     const g=[[ "Ngày","Mã món","Tên món","Hình thức","Cách trao","Giá định mức","Giá mua mới","Tiền thu","Trả người ký gửi (70%)","Quỹ giữ lại","Gia đình tiết kiệm"].map(v=>({v,s:1}))];
     D.rows.forEach((r,i)=>{const k=i+2,d=serial(r[0]);g.push([d===null?r[0]:{v:d,s:3},r[1],r[2],r[3]==="K"?"Ký gửi":"Quyên tặng",PAY[r[4]]||r[4],{v:+r[5]||0,s:2},{v:+r[6]||0,s:2},
-      {f:'IF(E'+k+'="Bán",F'+k+',0)',s:2},{f:'IF(AND(D'+k+'="Ký gửi",E'+k+'="Bán"),ROUND(F'+k+'*0.7/1000,0)*1000,0)',s:2},{f:'H'+k+'-I'+k,s:2},{f:'MAX(G'+k+'-H'+k+',0)',s:2}])});
-    const tr=D.rows.length+2;g.push(["Tổng",null,null,null,{f:'COUNTA(B2:B'+L+')&" món"',s:5},{f:'SUM(F2:F'+L+')',s:4},{f:'SUM(G2:G'+L+')',s:4},{f:'SUM(H2:H'+L+')',s:4},{f:'SUM(I2:I'+L+')',s:4},{f:'SUM(J2:J'+L+')',s:4},{f:'SUM(K2:K'+L+')',s:4}].map((c,i)=>i===0?{v:c,s:5}:c));
+      {f:'IF(E'+k+'="Bán",F'+k+',0)',s:2,c:RV[i].th},{f:'IF(AND(D'+k+'="Ký gửi",E'+k+'="Bán"),ROUND(F'+k+'*0.7/1000,0)*1000,0)',s:2,c:RV[i].ow},{f:'H'+k+'-I'+k,s:2,c:RV[i].fd},{f:'MAX(G'+k+'-H'+k+',0)',s:2,c:RV[i].sv}])});
+    const tr=D.rows.length+2;g.push(["Tổng",null,null,null,{f:'COUNTA(B2:B'+L+')&" món"',s:5,c:NM+" món"},{f:'SUM(F2:F'+L+')',s:4,c:sum(RV,"p")},{f:'SUM(G2:G'+L+')',s:4,c:sum(RV,"np")},{f:'SUM(H2:H'+L+')',s:4,c:TH},{f:'SUM(I2:I'+L+')',s:4,c:OW},{f:'SUM(J2:J'+L+')',s:4,c:FD},{f:'SUM(K2:K'+L+')',s:4,c:SV}].map((c,i)=>i===0?{v:c,s:5}:c));
     g.push(null,[{v:"Cách tính: Tiền thu = giá khi món được bán. Đồ ký gửi bán được: trả người gửi 70% (làm tròn nghìn), quỹ giữ 30%. Đồ quyên tặng bán được: quỹ giữ 100%. Suất 0 đồng là đồ tặng miễn phí, không thu tiền, không trả người gửi. Gia đình tiết kiệm = giá mua mới − tiền thực trả.",s:8}]);
     /* Chi phí */
     const c=[["Ngày","Loại","Nội dung","Số tiền"].map(v=>({v,s:1}))];
     D.costs.forEach(r=>{const d=serial(r[0]);c.push([d===null?r[0]:{v:d,s:3},KIND[r[1]]||r[1],r[2],{v:+r[3]||0,s:2}])});
-    c.push([{v:"Tổng chi (vận hành + cố định)",s:5},null,null,{f:'SUMIF(B2:B'+LC+',"Chi vận hành",D2:D'+LC+')+SUMIF(B2:B'+LC+',"Chi cố định",D2:D'+LC+')',s:4}]);
+    c.push([{v:"Tổng chi (vận hành + cố định)",s:5},null,null,{f:'SUMIF(B2:B'+LC+',"Chi vận hành",D2:D'+LC+')+SUMIF(B2:B'+LC+',"Chi cố định",D2:D'+LC+')',s:4,c:TC}]);
     c.push(null,[{v:"Loại dùng một trong ba giá trị: Chi vận hành, Chi cố định, Thu khác. Có thể thêm dòng mới phía trên dòng Tổng để thử các phương án chi phí; bảng Tổng hợp tự tính lại.",s:8}]);
     /* Tổng hợp */
-    const B=(f,s)=>({f,s:s===undefined?2:s});
+    const B=(f,s,c)=>({f,s:s===undefined?2:s,c});
     const t=[[{v:"GÓC TIẾP SỨC – BÁO CÁO LÃI LỖ",s:7}],[{v:"Số liệu xuất từ app goctiepsuc.io.vn lúc "+D.stamp+". Các ô số đều là công thức, tự tính lại khi sửa sheet Giao dịch hoặc Chi phí.",s:8}],null,
       [{v:"Chỉ tiêu",s:1},{v:"Giá trị",s:1},{v:"Cách tính",s:1}],
-      ["Tiền bán đồ đã thu",B('SUM('+G+'H2:H'+L+')'),"Tổng cột Tiền thu (sheet Giao dịch)"],
-      ["Trả người ký gửi (70%)",B('SUM('+G+'I2:I'+L+')'),"Tổng cột Trả người ký gửi"],
-      [{v:"Quỹ giữ lại",s:5},B('B5-B6',4),"Tiền thu − trả người ký gửi"],
-      ["Chi phí vận hành (tem, túi, giặt…)",B('SUMIF('+C+'B2:B'+LC+',"Chi vận hành",'+C+'D2:D'+LC+')'),"Sheet Chi phí, loại Chi vận hành"],
-      ["Chi phí cố định (tên miền, kệ…)",B('SUMIF('+C+'B2:B'+LC+',"Chi cố định",'+C+'D2:D'+LC+')'),"Sheet Chi phí, loại Chi cố định"],
-      ["Thu khác (đóng góp, tài trợ)",B('SUMIF('+C+'B2:B'+LC+',"Thu khác",'+C+'D2:D'+LC+')'),"Sheet Chi phí, loại Thu khác"],
-      [{v:"Tổng chi phí",s:5},B('B8+B9',4),"Vận hành + cố định"],
-      [{v:"LÃI (+) / LỖ (−)",s:5},B('B7+B10-B11',4),"Quỹ giữ lại + thu khác − tổng chi phí"],
+      ["Tiền bán đồ đã thu",B('SUM('+G+'H2:H'+L+')',undefined,TH),"Tổng cột Tiền thu (sheet Giao dịch)"],
+      ["Trả người ký gửi (70%)",B('SUM('+G+'I2:I'+L+')',undefined,OW),"Tổng cột Trả người ký gửi"],
+      [{v:"Quỹ giữ lại",s:5},B('B5-B6',4,FD),"Tiền thu − trả người ký gửi"],
+      ["Chi phí vận hành (tem, túi, giặt…)",B('SUMIF('+C+'B2:B'+LC+',"Chi vận hành",'+C+'D2:D'+LC+')',undefined,CVH),"Sheet Chi phí, loại Chi vận hành"],
+      ["Chi phí cố định (tên miền, kệ…)",B('SUMIF('+C+'B2:B'+LC+',"Chi cố định",'+C+'D2:D'+LC+')',undefined,CCD),"Sheet Chi phí, loại Chi cố định"],
+      ["Thu khác (đóng góp, tài trợ)",B('SUMIF('+C+'B2:B'+LC+',"Thu khác",'+C+'D2:D'+LC+')',undefined,CTK),"Sheet Chi phí, loại Thu khác"],
+      [{v:"Tổng chi phí",s:5},B('B8+B9',4,TC),"Vận hành + cố định"],
+      [{v:"LÃI (+) / LỖ (−)",s:5},B('B7+B10-B11',4,NET),"Quỹ giữ lại + thu khác − tổng chi phí"],
       null,
       [{v:"Chỉ số",s:1},{v:"Giá trị",s:1},{v:"Cách tính",s:1}],
-      ["Số món đã trao tay",B('COUNTA('+G+'B2:B'+L+')',6),"Đếm dòng sheet Giao dịch"],
-      ["– Bán có thu tiền",B('COUNTIF('+G+'E2:E'+L+',"Bán")',6),""],
-      ["– Suất 0 đồng",B('COUNTIF('+G+'E2:E'+L+',"Suất 0 đồng")',6),""],
-      ["– Đổi điểm",B('COUNTIF('+G+'E2:E'+L+',"Đổi điểm")',6),""],
-      ["Quỹ giữ lại bình quân mỗi món bán",B('IF(B16>0,ROUND(B7/B16,0),0)'),"Quỹ giữ lại ÷ số món bán"],
-      ["Chi vận hành bình quân mỗi món trao tay",B('IF(B15>0,ROUND(B8/B15,0),0)'),"Chi vận hành ÷ số món trao tay"],
-      ["Lãi (lỗ) bình quân mỗi món trao tay",B('IF(B15>0,ROUND(B12/B15,0),0)'),"Lãi (lỗ) ÷ số món trao tay"],
-      [{v:"Số món cần bán mỗi năm để hòa vốn chi phí cố định",s:5},B('IF(B9=0,"Chưa ghi chi phí cố định",IF(B19-B20>0,ROUNDUP(B9/(B19-B20),0),"Chưa tính được"))',9),"Chi phí cố định ÷ (quỹ bình quân mỗi món bán − chi vận hành mỗi món)"],
+      ["Số món đã trao tay",B('COUNTA('+G+'B2:B'+L+')',6,NM),"Đếm dòng sheet Giao dịch"],
+      ["– Bán có thu tiền",B('COUNTIF('+G+'E2:E'+L+',"Bán")',6,NB),""],
+      ["– Suất 0 đồng",B('COUNTIF('+G+'E2:E'+L+',"Suất 0 đồng")',6,N0),""],
+      ["– Đổi điểm",B('COUNTIF('+G+'E2:E'+L+',"Đổi điểm")',6,ND),""],
+      ["Quỹ giữ lại bình quân mỗi món bán",B('IF(B16>0,ROUND(B7/B16,0),0)',undefined,AVG),"Quỹ giữ lại ÷ số món bán"],
+      ["Chi vận hành bình quân mỗi món trao tay",B('IF(B15>0,ROUND(B8/B15,0),0)',undefined,VPI),"Chi vận hành ÷ số món trao tay"],
+      ["Lãi (lỗ) bình quân mỗi món trao tay",B('IF(B15>0,ROUND(B12/B15,0),0)',undefined,PPI),"Lãi (lỗ) ÷ số món trao tay"],
+      [{v:"Số món cần bán mỗi năm để hòa vốn chi phí cố định",s:5},B('IF(B9=0,"Chưa ghi chi phí cố định",IF(B19-B20>0,ROUNDUP(B9/(B19-B20),0),"Chưa tính được"))',9,BE),"Chi phí cố định ÷ (quỹ bình quân mỗi món bán − chi vận hành mỗi món)"],
       ["Tỷ lệ món bán ra trên số món trao tay",{f:'IF(B15>0,B16/B15,0)',s:6},"Định dạng số thập phân; đổi sang % nếu cần"],
-      ["Gia đình tiết kiệm so với mua mới (ước tính)",B('SUM('+G+'K2:K'+L+')'),"Giá mua mới theo định mức − tiền thực trả"]];
-    t[22][1]={f:'IF(B15>0,ROUND(B16/B15*100,1),0)',s:6};t[22][0]="Tỷ lệ món bán ra trên số món trao tay (%)";t[22][2]="Số món bán ÷ số món trao tay × 100";
+      ["Gia đình tiết kiệm so với mua mới (ước tính)",B('SUM('+G+'K2:K'+L+')',undefined,SV),"Giá mua mới theo định mức − tiền thực trả"]];
+    t[22][1]={f:'IF(B15>0,ROUND(B16/B15*100,1),0)',s:6,c:RATE};t[22][0]="Tỷ lệ món bán ra trên số món trao tay (%)";t[22][2]="Số món bán ÷ số món trao tay × 100";
     t.push(null,[{v:"Dòng tiền của quỹ theo tháng",s:7}],[{v:"Tháng",s:1},{v:"Thu vào quỹ",s:1},{v:"Chi phí",s:1},{v:"Số dư lũy kế",s:1}]);
     const months=[...new Set([...D.rows.map(r=>r[0]),...D.costs.map(r=>r[0])].map(d=>{const p=String(d).split("/");return p.length===3?p[2]+"-"+p[1].padStart(2,"0"):null}).filter(Boolean))].sort();
-    months.forEach((mk,i)=>{const y=+mk.slice(0,4),mo=+mk.slice(5),k=t.length+1,dl='DATE('+y+','+mo+',1)',dh='DATE('+y+','+(mo+1)+',1)';
+    let run=0;months.forEach((mk,i)=>{const y=+mk.slice(0,4),mo=+mk.slice(5),k=t.length+1,inM=d=>{const p=String(d).split("/");return +p[2]===y&&+p[1]===mo},mt=RV.filter(o=>inM(o.d)).reduce((a,o)=>a+o.fd,0)+D.costs.filter(r=>r[1]==="thu"&&inM(r[0])).reduce((a,r)=>a+(+r[3]||0),0),mc=D.costs.filter(r=>r[1]!=="thu"&&inM(r[0])).reduce((a,r)=>a+(+r[3]||0),0);run+=mt-mc;const dl='DATE('+y+','+mo+',1)',dh='DATE('+y+','+(mo+1)+',1)';
       t.push([{v:mk.slice(5)+"/"+y},
-        B('SUMIFS('+G+'J2:J'+L+','+G+'A2:A'+L+',">="&'+dl+','+G+'A2:A'+L+',"<"&'+dh+')+SUMIFS('+C+'D2:D'+LC+','+C+'B2:B'+LC+',"Thu khác",'+C+'A2:A'+LC+',">="&'+dl+','+C+'A2:A'+LC+',"<"&'+dh+')'),
-        B('SUMIFS('+C+'D2:D'+LC+','+C+'B2:B'+LC+',"<>Thu khác",'+C+'A2:A'+LC+',">="&'+dl+','+C+'A2:A'+LC+',"<"&'+dh+')'),
-        B((i?'D'+(k-1)+'+':'')+'B'+k+'-C'+k)])});
+        B('SUMIFS('+G+'J2:J'+L+','+G+'A2:A'+L+',">="&'+dl+','+G+'A2:A'+L+',"<"&'+dh+')+SUMIFS('+C+'D2:D'+LC+','+C+'B2:B'+LC+',"Thu khác",'+C+'A2:A'+LC+',">="&'+dl+','+C+'A2:A'+LC+',"<"&'+dh+')',undefined,mt),
+        B('SUMIFS('+C+'D2:D'+LC+','+C+'B2:B'+LC+',"<>Thu khác",'+C+'A2:A'+LC+',">="&'+dl+','+C+'A2:A'+LC+',"<"&'+dh+')',undefined,mc),
+        B((i?'D'+(k-1)+'+':'')+'B'+k+'-C'+k,undefined,run)])});
     const files=[["[Content_Types].xml",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+[1,2,3].map(i=>'<Override PartName="/xl/worksheets/sheet'+i+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join("")+'</Types>'],
       ["_rels/.rels",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
       ["xl/workbook.xml",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Tổng hợp" sheetId="1" r:id="rId1"/><sheet name="Giao dịch" sheetId="2" r:id="rId2"/><sheet name="Chi phí" sheetId="3" r:id="rId3"/></sheets><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>'],
@@ -1279,7 +1285,6 @@ const XL=(()=>{
       ["xl/worksheets/sheet3.xml",sheet(c,[12,16,60,16],1,["A"+(D.costs.length+4)+":D"+(D.costs.length+4)])]];
     return zip(files)}
   return {build}})();
-
 function exportLL(){
   const rows=S.tx.map(t=>{const i=byId(t.id)||{};return [t.date,t.id,i.name||t.id,i.mode==="kygui"?"K":"T",t.pay,+t.price||0,+i.np||+TY(i.t).np||0]});
   const dk=d=>{const m=String(d).split("/");return m.length===3?m[2]+m[1].padStart(2,"0")+m[0].padStart(2,"0"):""};rows.sort((a,b)=>dk(a[0]).localeCompare(dk(b[0])));
