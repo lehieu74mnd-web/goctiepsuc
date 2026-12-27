@@ -579,6 +579,7 @@ h3.sub{font-size:17px;font-weight:600;margin:0 0 10px}
     <div class="qt" id="qt-nb"><p class="note" style="margin:0 0 12px">Tài khoản tự đăng ký để đăng đồ. Mỗi món vẫn phải duyệt ở Việc cần làm. Khóa tài khoản nếu đăng đồ sai, đồ không dùng được hoặc nội dung không phù hợp.</p><div class="panel flush scroll"><table><thead><tr><th>Họ tên</th><th>Lớp</th><th>SĐT</th><th>Email</th><th class="n">Chờ duyệt</th><th class="n">Trên kệ</th><th class="n">Đã trao</th><th></th></tr></thead><tbody id="nbtab"></tbody></table></div></div>
 
     <div class="qt" id="qt-ll">
+      <div class="acts" style="margin:0 0 12px"><button class="btn" type="button" id="llxls">Tải file Excel lãi lỗ</button><span class="note" style="align-self:center;margin:0">Gồm 3 sheet: Tổng hợp, Giao dịch, Chi phí; các ô số là công thức Excel.</span></div>
       <div class="llk" id="llk"></div>
       <p class="note" id="llnote" style="margin:0 0 14px"></p>
       <div class="cols">
@@ -1193,6 +1194,100 @@ async function checkUser(u){
 }
 
 
+/* ---- Xuất Excel lãi lỗ (tự tạo file .xlsx, không cần thư viện) ---- */
+const XL=(()=>{
+  const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+  const crc=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0};
+  const enc=s=>new TextEncoder().encode(s);
+  function zip(files){const parts=[],cen=[];let off=0;
+    for(const [name,str] of files){const nb=enc(name),db=enc(str),c=crc(db),h=new DataView(new ArrayBuffer(30));
+      h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);h.setUint32(14,c,true);h.setUint32(18,db.length,true);h.setUint32(22,db.length,true);h.setUint16(26,nb.length,true);
+      parts.push(new Uint8Array(h.buffer),nb,db);
+      const e=new DataView(new ArrayBuffer(46));e.setUint32(0,0x02014b50,true);e.setUint16(4,20,true);e.setUint16(6,20,true);e.setUint16(8,0x0800,true);e.setUint32(16,c,true);e.setUint32(20,db.length,true);e.setUint32(24,db.length,true);e.setUint16(28,nb.length,true);e.setUint32(42,off,true);
+      cen.push(new Uint8Array(e.buffer),nb);off+=30+nb.length+db.length}
+    const cs=cen.reduce((a,b)=>a+b.length,0),z=new DataView(new ArrayBuffer(22));z.setUint32(0,0x06054b50,true);z.setUint16(8,files.length,true);z.setUint16(10,files.length,true);z.setUint32(12,cs,true);z.setUint32(16,off,true);
+    const all=[...parts,...cen,new Uint8Array(z.buffer)],out=new Uint8Array(all.reduce((a,b)=>a+b.length,0));let p=0;for(const a of all){out.set(a,p);p+=a.length}return out}
+  const x=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const col=n=>{let s="";n++;while(n){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=(n-m-1)/26}return s};
+  const serial=d=>{const m=String(d).split("/");if(m.length!==3)return null;return (Date.UTC(+m[2],+m[1]-1,+m[0])-Date.UTC(1899,11,30))/864e5};
+  /* kiểu ô: 0 thường, 1 tiêu đề cột, 2 tiền, 3 ngày, 4 tiền đậm, 5 chữ đậm, 6 số nguyên, 7 tiêu đề lớn, 8 ghi chú nghiêng, 9 số đậm */
+  function sheet(rows,widths,freeze,merges){let o='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>';
+    if(freeze)o+='<sheetViews><sheetView workbookViewId="0"><pane ySplit="'+freeze+'" topLeftCell="A'+(freeze+1)+'" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>';
+    o+='<cols>'+widths.map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join("")+'</cols><sheetData>';
+    rows.forEach((r,ri)=>{if(!r)return;o+='<row r="'+(ri+1)+'">';r.forEach((c,ci)=>{if(c===null||c===undefined||c==="")return;const ref=col(ci)+(ri+1);let v=c,s=0;if(typeof c==="object"&&!Array.isArray(c)){v=c.v;s=c.s||0;if(c.f!==undefined){o+='<c r="'+ref+'" s="'+s+'"><f>'+x(c.f)+'</f></c>';return}}
+      if(typeof v==="number")o+='<c r="'+ref+'" s="'+s+'"><v>'+v+'</v></c>';else o+='<c r="'+ref+'" s="'+s+'" t="inlineStr"><is><t xml:space="preserve">'+x(v)+'</t></is></c>'});o+='</row>'});
+    return o+'</sheetData>'+(merges&&merges.length?'<mergeCells count="'+merges.length+'">'+merges.map(m=>'<mergeCell ref="'+m+'"/>').join('')+'</mergeCells>':'')+'<pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>'}
+  const STY='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="2"><numFmt numFmtId="164" formatCode="#,##0&quot;đ&quot;;[Red]-#,##0&quot;đ&quot;"/><numFmt numFmtId="165" formatCode="dd/mm/yyyy"/></numFmts>'
+   +'<fonts count="5"><font><sz val="11"/><name val="Arial"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Arial"/></font><font><b/><sz val="11"/><name val="Arial"/></font><font><b/><sz val="14"/><color rgb="FF0B57C9"/><name val="Arial"/></font><font><i/><sz val="10"/><color rgb="FF555555"/><name val="Arial"/></font></fonts>'
+   +'<fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF0B57C9"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFEAF1FB"/><bgColor indexed="64"/></patternFill></fill></fills>'
+   +'<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left/><right/><top style="thin"><color rgb="FF999999"/></top><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
+   +'<cellXfs count="10"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="165" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyAlignment="1"><alignment horizontal="center"/></xf><xf numFmtId="164" fontId="2" fillId="3" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"/><xf numFmtId="0" fontId="2" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"/><xf numFmtId="3" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="0" fontId="4" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf><xf numFmtId="3" fontId="2" fillId="3" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"/></cellXfs></styleSheet>';
+  /* D = {rows:[[ngày,mã,tên,"K"/"T",pay,giá,giá mới]], costs:[[ngày,kind,nội dung,số tiền]], stamp:"dd/mm/yyyy hh:mm"} */
+  function build(D){
+    const PAY={tien:"Bán",hotro:"Suất 0 đồng",diem:"Đổi điểm"},KIND={chi:"Chi vận hành",codinh:"Chi cố định",thu:"Thu khác"};
+    const n=Math.max(D.rows.length,1),L=n+1,G="'Giao dịch'!",C="'Chi phí'!",m=Math.max(D.costs.length,1),LC=m+1;
+    /* Giao dịch */
+    const g=[[ "Ngày","Mã món","Tên món","Hình thức","Cách trao","Giá định mức","Giá mua mới","Tiền thu","Trả người ký gửi (70%)","Quỹ giữ lại","Gia đình tiết kiệm"].map(v=>({v,s:1}))];
+    D.rows.forEach((r,i)=>{const k=i+2,d=serial(r[0]);g.push([d===null?r[0]:{v:d,s:3},r[1],r[2],r[3]==="K"?"Ký gửi":"Quyên tặng",PAY[r[4]]||r[4],{v:+r[5]||0,s:2},{v:+r[6]||0,s:2},
+      {f:'IF(E'+k+'="Bán",F'+k+',0)',s:2},{f:'IF(AND(D'+k+'="Ký gửi",E'+k+'="Bán"),ROUND(F'+k+'*0.7/1000,0)*1000,0)',s:2},{f:'H'+k+'-I'+k,s:2},{f:'MAX(G'+k+'-H'+k+',0)',s:2}])});
+    const tr=D.rows.length+2;g.push(["Tổng",null,null,null,{f:'COUNTA(B2:B'+L+')&" món"',s:5},{f:'SUM(F2:F'+L+')',s:4},{f:'SUM(G2:G'+L+')',s:4},{f:'SUM(H2:H'+L+')',s:4},{f:'SUM(I2:I'+L+')',s:4},{f:'SUM(J2:J'+L+')',s:4},{f:'SUM(K2:K'+L+')',s:4}].map((c,i)=>i===0?{v:c,s:5}:c));
+    g.push(null,[{v:"Cách tính: Tiền thu = giá khi món được bán. Đồ ký gửi bán được: trả người gửi 70% (làm tròn nghìn), quỹ giữ 30%. Đồ quyên tặng bán được: quỹ giữ 100%. Suất 0 đồng là đồ tặng miễn phí, không thu tiền, không trả người gửi. Gia đình tiết kiệm = giá mua mới − tiền thực trả.",s:8}]);
+    /* Chi phí */
+    const c=[["Ngày","Loại","Nội dung","Số tiền"].map(v=>({v,s:1}))];
+    D.costs.forEach(r=>{const d=serial(r[0]);c.push([d===null?r[0]:{v:d,s:3},KIND[r[1]]||r[1],r[2],{v:+r[3]||0,s:2}])});
+    c.push([{v:"Tổng chi (vận hành + cố định)",s:5},null,null,{f:'SUMIF(B2:B'+LC+',"Chi vận hành",D2:D'+LC+')+SUMIF(B2:B'+LC+',"Chi cố định",D2:D'+LC+')',s:4}]);
+    c.push(null,[{v:"Loại dùng một trong ba giá trị: Chi vận hành, Chi cố định, Thu khác. Có thể thêm dòng mới phía trên dòng Tổng để thử các phương án chi phí; bảng Tổng hợp tự tính lại.",s:8}]);
+    /* Tổng hợp */
+    const B=(f,s)=>({f,s:s===undefined?2:s});
+    const t=[[{v:"GÓC TIẾP SỨC – BÁO CÁO LÃI LỖ",s:7}],[{v:"Số liệu xuất từ app goctiepsuc.io.vn lúc "+D.stamp+". Các ô số đều là công thức, tự tính lại khi sửa sheet Giao dịch hoặc Chi phí.",s:8}],null,
+      [{v:"Chỉ tiêu",s:1},{v:"Giá trị",s:1},{v:"Cách tính",s:1}],
+      ["Tiền bán đồ đã thu",B('SUM('+G+'H2:H'+L+')'),"Tổng cột Tiền thu (sheet Giao dịch)"],
+      ["Trả người ký gửi (70%)",B('SUM('+G+'I2:I'+L+')'),"Tổng cột Trả người ký gửi"],
+      [{v:"Quỹ giữ lại",s:5},B('B5-B6',4),"Tiền thu − trả người ký gửi"],
+      ["Chi phí vận hành (tem, túi, giặt…)",B('SUMIF('+C+'B2:B'+LC+',"Chi vận hành",'+C+'D2:D'+LC+')'),"Sheet Chi phí, loại Chi vận hành"],
+      ["Chi phí cố định (tên miền, kệ…)",B('SUMIF('+C+'B2:B'+LC+',"Chi cố định",'+C+'D2:D'+LC+')'),"Sheet Chi phí, loại Chi cố định"],
+      ["Thu khác (đóng góp, tài trợ)",B('SUMIF('+C+'B2:B'+LC+',"Thu khác",'+C+'D2:D'+LC+')'),"Sheet Chi phí, loại Thu khác"],
+      [{v:"Tổng chi phí",s:5},B('B8+B9',4),"Vận hành + cố định"],
+      [{v:"LÃI (+) / LỖ (−)",s:5},B('B7+B10-B11',4),"Quỹ giữ lại + thu khác − tổng chi phí"],
+      null,
+      [{v:"Chỉ số",s:1},{v:"Giá trị",s:1},{v:"Cách tính",s:1}],
+      ["Số món đã trao tay",B('COUNTA('+G+'B2:B'+L+')',6),"Đếm dòng sheet Giao dịch"],
+      ["– Bán có thu tiền",B('COUNTIF('+G+'E2:E'+L+',"Bán")',6),""],
+      ["– Suất 0 đồng",B('COUNTIF('+G+'E2:E'+L+',"Suất 0 đồng")',6),""],
+      ["– Đổi điểm",B('COUNTIF('+G+'E2:E'+L+',"Đổi điểm")',6),""],
+      ["Quỹ giữ lại bình quân mỗi món bán",B('IF(B16>0,ROUND(B7/B16,0),0)'),"Quỹ giữ lại ÷ số món bán"],
+      ["Chi vận hành bình quân mỗi món trao tay",B('IF(B15>0,ROUND(B8/B15,0),0)'),"Chi vận hành ÷ số món trao tay"],
+      ["Lãi (lỗ) bình quân mỗi món trao tay",B('IF(B15>0,ROUND(B12/B15,0),0)'),"Lãi (lỗ) ÷ số món trao tay"],
+      [{v:"Số món cần bán mỗi năm để hòa vốn chi phí cố định",s:5},B('IF(B9=0,"Chưa ghi chi phí cố định",IF(B19-B20>0,ROUNDUP(B9/(B19-B20),0),"Chưa tính được"))',9),"Chi phí cố định ÷ (quỹ bình quân mỗi món bán − chi vận hành mỗi món)"],
+      ["Tỷ lệ món bán ra trên số món trao tay",{f:'IF(B15>0,B16/B15,0)',s:6},"Định dạng số thập phân; đổi sang % nếu cần"],
+      ["Gia đình tiết kiệm so với mua mới (ước tính)",B('SUM('+G+'K2:K'+L+')'),"Giá mua mới theo định mức − tiền thực trả"]];
+    t[22][1]={f:'IF(B15>0,ROUND(B16/B15*100,1),0)',s:6};t[22][0]="Tỷ lệ món bán ra trên số món trao tay (%)";t[22][2]="Số món bán ÷ số món trao tay × 100";
+    t.push(null,[{v:"Dòng tiền của quỹ theo tháng",s:7}],[{v:"Tháng",s:1},{v:"Thu vào quỹ",s:1},{v:"Chi phí",s:1},{v:"Số dư lũy kế",s:1}]);
+    const months=[...new Set([...D.rows.map(r=>r[0]),...D.costs.map(r=>r[0])].map(d=>{const p=String(d).split("/");return p.length===3?p[2]+"-"+p[1].padStart(2,"0"):null}).filter(Boolean))].sort();
+    months.forEach((mk,i)=>{const y=+mk.slice(0,4),mo=+mk.slice(5),k=t.length+1,dl='DATE('+y+','+mo+',1)',dh='DATE('+y+','+(mo+1)+',1)';
+      t.push([{v:mk.slice(5)+"/"+y},
+        B('SUMIFS('+G+'J2:J'+L+','+G+'A2:A'+L+',">="&'+dl+','+G+'A2:A'+L+',"<"&'+dh+')+SUMIFS('+C+'D2:D'+LC+','+C+'B2:B'+LC+',"Thu khác",'+C+'A2:A'+LC+',">="&'+dl+','+C+'A2:A'+LC+',"<"&'+dh+')'),
+        B('SUMIFS('+C+'D2:D'+LC+','+C+'B2:B'+LC+',"<>Thu khác",'+C+'A2:A'+LC+',">="&'+dl+','+C+'A2:A'+LC+',"<"&'+dh+')'),
+        B((i?'D'+(k-1)+'+':'')+'B'+k+'-C'+k)])});
+    const files=[["[Content_Types].xml",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+[1,2,3].map(i=>'<Override PartName="/xl/worksheets/sheet'+i+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join("")+'</Types>'],
+      ["_rels/.rels",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+      ["xl/workbook.xml",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Tổng hợp" sheetId="1" r:id="rId1"/><sheet name="Giao dịch" sheetId="2" r:id="rId2"/><sheet name="Chi phí" sheetId="3" r:id="rId3"/></sheets><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>'],
+      ["xl/_rels/workbook.xml.rels",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+[1,2,3].map(i=>'<Relationship Id="rId'+i+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet'+i+'.xml"/>').join("")+'<Relationship Id="rId4" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+      ["xl/styles.xml",STY],
+      ["xl/worksheets/sheet1.xml",sheet(t,[52,18,58,18],0,["A1:D1","A2:D2"])],
+      ["xl/worksheets/sheet2.xml",sheet(g,[12,14,34,13,13,14,14,14,16,14,16],1,["A"+(tr+2)+":K"+(tr+2)])],
+      ["xl/worksheets/sheet3.xml",sheet(c,[12,16,60,16],1,["A"+(D.costs.length+4)+":D"+(D.costs.length+4)])]];
+    return zip(files)}
+  return {build}})();
+
+function exportLL(){
+  const rows=S.tx.map(t=>{const i=byId(t.id)||{};return [t.date,t.id,i.name||t.id,i.mode==="kygui"?"K":"T",t.pay,+t.price||0,+i.np||+TY(i.t).np||0]});
+  const dk=d=>{const m=String(d).split("/");return m.length===3?m[2]+m[1].padStart(2,"0")+m[0].padStart(2,"0"):""};rows.sort((a,b)=>dk(a[0]).localeCompare(dk(b[0])));
+  const costs=(S.costs||[]).map(c=>[c.date,c.kind,c.text,+c.amt||0]).sort((a,b)=>dk(a[0]).localeCompare(dk(b[0])));
+  const blob=new Blob([XL.build({rows,costs,stamp:now()})],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="Goc Tiep Suc - Lai lo "+today().replace(/\//g,"-")+".xlsx";document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);log("Xuất file Excel lãi lỗ");toast("Đã tải file Excel lãi lỗ")}
+
 /* ---- Tài khoản người bán ---- */
 const AUTHERR={"auth/email-already-in-use":"Email này đã có tài khoản, hãy đăng nhập","auth/invalid-email":"Email không hợp lệ","auth/weak-password":"Mật khẩu cần ít nhất 6 ký tự","auth/too-many-requests":"Thử sai quá nhiều lần, đợi vài phút rồi thử lại","auth/network-request-failed":"Lỗi mạng, kiểm tra kết nối"};
 const aerr=e=>AUTHERR[e&&e.code]||"Sai email hoặc mật khẩu";
@@ -1226,6 +1321,7 @@ function bootSK(){
     catch(err){supBusy=false;toast(aerr(err));if(FBM.auth.currentUser)checkUser(FBM.auth.currentUser)}});
   $("fprof").addEventListener("submit",async e=>{e.preventDefault();const ph=$("pf-ph").value.trim();if(!/^0\d{9}$/.test(ph)){toast("Số điện thoại cần 10 số");return}
     try{await FBM.db.doc("users/"+seller.uid).set({name:$("pf-n").value.trim(),lop:$("pf-l").value.trim().toUpperCase(),phone:ph,email:seller.email,ts:Date.now()});toast("Đã lưu")}catch(err){toast("Chưa lưu được, thử lại")}});
+  $("llxls")&&$("llxls").addEventListener("click",()=>{if(me)exportLL()});
   $("sk-out").addEventListener("click",()=>{FBM.auth.signOut();toast("Đã đăng xuất")});
   ["sp-type","sp-cond"].forEach(x=>$(x).addEventListener("change",renderSK));document.querySelectorAll("[name=sp-mode]").forEach(x=>x.addEventListener("change",renderSK));
   $("fsp").addEventListener("submit",async e=>{e.preventDefault();if(!seller||!seller.prof||seller.prof.blocked)return;const f=$("sp-img").files[0];if(!f){toast("Cần ảnh thật của món đồ");return}
